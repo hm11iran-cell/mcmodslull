@@ -9,14 +9,14 @@ import com.mojang.blaze3d.platform.InputConstants;
 import org.lwjgl.glfw.GLFW;
 
 public final class AttriptomizerClient implements ClientModInitializer {
-    public static long lastInputTickNanos;
-    public static double inputResponseMs = -1;
-    public static double averageTickMs;
+    public static volatile long lastInputEventNanos;
+    public static volatile double inputResponseMs = -1.0;
+    public static volatile double averageTickMs;
     private static long lastTickNanos;
     private static int samples;
 
-    private static final KeyMapping MONITOR_KEY = KeyBindingHelper.registerKeyBinding(
-        new KeyMapping("key.lulls_attriptomizer.input_sample", InputConstants.Type.KEYSYM,
+    private static final KeyMapping SAMPLE_KEY = KeyBindingHelper.registerKeyBinding(
+        new KeyMapping("key.lulls_attriptomizer.sample_input", InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_K, "category.lulls_attriptomizer"));
 
     @Override
@@ -29,13 +29,14 @@ public final class AttriptomizerClient implements ClientModInitializer {
                 samples++;
             }
             lastTickNanos = now;
-            if (AttriptomizerConfig.INSTANCE.inputMonitorEnabled && MONITOR_KEY.consumeClick()) {
-                inputResponseMs = lastInputTickNanos == 0 ? 0 : (now - lastInputTickNanos) / 1_000_000.0;
-                lastInputTickNanos = now;
-                if (client.player != null) {
-                    client.player.displayClientMessage(Component.literal(String.format(
-                        "Attriptomizer | Client tick: %.2f ms", averageTickMs)), true);
-                }
+
+            if (SAMPLE_KEY.consumeClick() && client.player != null) {
+                long eventTime = lastInputEventNanos;
+                inputResponseMs = eventTime == 0 ? -1.0 : Math.max(0, (now - eventTime) / 1_000_000.0);
+                client.player.displayClientMessage(Component.literal(String.format(
+                    "Attriptomizer | Tick: %.2f ms | Input→tick: %s",
+                    averageTickMs, inputResponseMs < 0 ? "unavailable" : String.format("%.2f ms", inputResponseMs)
+                )), true);
             }
         });
     }
