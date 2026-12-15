@@ -69,15 +69,15 @@ public final class AttriptomizerConfigScreen extends Screen {
         addRenderableWidget(new StringWidget(width / 2 - 150, 197, 300, 18,
             Component.literal("Players: " + summary(c.selectedPlayers)), font));
         addRenderableWidget(new StringWidget(width / 2 - 150, 216, 300, 18,
-            Component.literal("Avg tick: " + ms(AttriptomizerClient.averageTickMs)
+            Component.literal("Tick interval avg: " + ms(AttriptomizerClient.averageTickMs)
                 + " | Worst: " + ms(AttriptomizerClient.worstTickMs)), font));
         addRenderableWidget(new StringWidget(width / 2 - 150, 234, 300, 18,
-            Component.literal("Key response: " + ms(AttriptomizerClient.inputResponseMs)
-                + " | Key-to-slot: " + ms(AttriptomizerClient.lastHotbarChangeMs)), font));
+            Component.literal("Key-to-tick: " + ms(AttriptomizerClient.inputResponseMs)
+                + " | Recent-key-to-slot: " + ms(AttriptomizerClient.lastHotbarChangeMs)), font));
         addRenderableWidget(new StringWidget(width / 2 - 150, 252, 300, 18,
             Component.literal("Hotbar changes observed: " + AttriptomizerClient.hotbarChangeCount), font));
         addRenderableWidget(new StringWidget(width / 2 - 150, 270, 300, 18,
-            Component.literal("Render filters are local; they do not remove entities."), font));
+            Component.literal("Timing is diagnostic only; server controls attribute updates."), font));
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose())
             .bounds(width / 2 - 100, height - 28, 200, 20).build());
     }
