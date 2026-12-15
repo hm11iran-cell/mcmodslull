@@ -1,5 +1,6 @@
 plugins {
-    id 'net.fabricmc.fabric-loom'
+    id 'fabric-loom' apply false
+    id 'net.fabricmc.fabric-loom' apply false
 }
 
 def mcVersion = providers.gradleProperty('minecraft_version').get()
@@ -7,16 +8,13 @@ def loaderVersion = providers.gradleProperty('loader_version').get()
 def fabricApiVersion = providers.gradleProperty('fabric_api_version').get()
 def modMenuVersion = providers.gradleProperty('modmenu_version').get()
 def javaVersion = providers.gradleProperty('java_version').getOrElse('25').toInteger()
+apply plugin: 'net.fabricmc.fabric-loom'
 
 version = project.mod_version
 group = 'dev.lull'
 base { archivesName = "lulls-attriptomizer-mc${mcVersion}" }
 
-repositories {
-    maven { url = 'https://maven.fabricmc.net/' }
-    maven { url = 'https://maven.terraformersmc.com/releases/' }
-    mavenCentral()
-}
+repositories { maven { url = 'https://maven.terraformersmc.com/releases/' } }
 
 dependencies {
     minecraft "com.mojang:minecraft:${mcVersion}"
@@ -24,6 +22,8 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
     compileOnly "com.terraformersmc:modmenu:${modMenuVersion}"
 }
+
+sourceSets.main.java.srcDir "src/compat-extractor/java"
 
 processResources {
     inputs.property 'version', project.version
@@ -33,11 +33,5 @@ processResources {
     }
 }
 
-tasks.withType(JavaCompile).configureEach {
-    options.release = javaVersion
-}
-
-java {
-    toolchain { languageVersion = JavaLanguageVersion.of(javaVersion) }
-    withSourcesJar()
-}
+tasks.withType(JavaCompile).configureEach { options.release = javaVersion }
+java { withSourcesJar() }
