@@ -1,0 +1,27 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    plugins {
+        // Both ids ship in the same Loom artifact: 'fabric-loom' = remapping (1.21.11),
+        // 'net.fabricmc.fabric-loom' = unobfuscated 26.x. If a brand-new MC version needs a newer Loom, change it here.
+        id 'fabric-loom' version '1.15.5'
+        id 'net.fabricmc.fabric-loom' version '1.15.5'
+    }
+}
+
+// Pick the Minecraft target:  ./gradlew build -Ptarget=26.2   (default 26.1.2)
+def target = settings.providers.gradleProperty('target').getOrElse('26.1.2')
+def vf = new File(settingsDir, "versions/${target}.properties")
+if (!vf.exists()) {
+    def avail = new File(settingsDir, 'versions').listFiles().collect { it.name - '.properties' }.sort()
+    throw new GradleException("Unknown -Ptarget=${target}. Available: ${avail}")
+}
+def vp = new Properties()
+vf.withInputStream { vp.load(it) }
+gradle.ext.versions = vp
+
+rootProject.name = 'fabric-combat-mods'
+include 'combo-assist', 'hunger-tags'

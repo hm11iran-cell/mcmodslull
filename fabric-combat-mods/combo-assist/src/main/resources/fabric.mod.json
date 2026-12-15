@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "comboassist",
+  "version": "${version}",
+  "name": "Combo Assist",
+  "description": "Makes your own stun slam / spear lunge clicks register reliably (click buffering). Never selects, swaps, aims or attacks for you. No visuals.",
+  "authors": ["you"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.comboassist.ComboAssistClient"],
+    "modmenu": ["dev.comboassist.ModMenuIntegration"]
+  },
+  "mixins": ["comboassist.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "${mc_range}",
+    "java": ">=${java_min}",
+    "fabric-api": "*"
+  },
+  "suggests": { "modmenu": "*" }
+}

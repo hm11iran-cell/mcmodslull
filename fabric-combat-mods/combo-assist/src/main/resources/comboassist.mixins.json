@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "package": "dev.comboassist.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["MinecraftMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

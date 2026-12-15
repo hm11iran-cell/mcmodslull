@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "hungertags",
+  "version": "${version}",
+  "name": "Hunger Tags",
+  "description": "Server-approved hunger, saturation and exact Lunge count above players. Needs the mod on the server (or singleplayer/LAN) - it never extracts hidden data from vanilla servers.",
+  "authors": ["you"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.hungertags.HungerTagsMod"],
+    "client": ["dev.hungertags.HungerTagsClient"],
+    "modmenu": ["dev.hungertags.ModMenuIntegration"]
+  },
+  "mixins": ["hungertags.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "${mc_range}",
+    "java": ">=${java_min}",
+    "fabric-api": "*"
+  },
+  "suggests": { "modmenu": "*" }
+}

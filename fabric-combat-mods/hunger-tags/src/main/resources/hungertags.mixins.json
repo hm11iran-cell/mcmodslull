@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "package": "dev.hungertags.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["FoodDataAccessor"],
+  "client": ["CameraAccessor"],
+  "injectors": { "defaultRequire": 0 }
+}

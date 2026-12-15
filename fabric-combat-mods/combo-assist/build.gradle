@@ -1,0 +1,44 @@
+plugins {
+    id 'fabric-loom' apply false
+    id 'net.fabricmc.fabric-loom' apply false
+}
+
+def V = gradle.ext.versions
+def obf = V.obfuscated == 'true'
+apply plugin: (obf ? 'fabric-loom' : 'net.fabricmc.fabric-loom')
+
+version = project.mod_version
+base { archivesName = "combo-assist-mc${V.minecraft_version}" }
+
+repositories {
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${V.minecraft_version}"
+    if (obf) {                       // 1.21.11: obfuscated game, remapped to Mojang names
+        mappings loom.officialMojangMappings()
+        modImplementation "net.fabricmc:fabric-loader:${V.loader_version}"
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${V.fabric_api_version}"
+        modCompileOnly "com.terraformersmc:modmenu:${V.modmenu_version}"
+    } else {                         // 26.x: unobfuscated, no mappings, no remap
+        implementation "net.fabricmc:fabric-loader:${V.loader_version}"
+        implementation "net.fabricmc.fabric-api:fabric-api:${V.fabric_api_version}"
+        compileOnly "com.terraformersmc:modmenu:${V.modmenu_version}"
+    }
+}
+
+// version-specific code (GUI draw API, screen opening) lives in src/compat-<legacy|extractor>
+sourceSets.main.java.srcDir "src/compat-${V.compat}/java"
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'mc_range', V.mc_range
+    inputs.property 'java_min', V.java_min
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version, 'mc_range': V.mc_range, 'java_min': V.java_min
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = V.java.toInteger() }
+java { withSourcesJar() }
