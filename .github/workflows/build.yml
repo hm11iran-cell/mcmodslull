@@ -1,0 +1,50 @@
+
+name: Build Fabric mods
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - minecraft: "1.21.11"
+            java: "21"
+          - minecraft: "26.1.2"
+            java: "25"
+          - minecraft: "26.2"
+            java: "25"
+          - minecraft: "26.3"
+            java: "25"
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.9.4"
+
+      - name: Build mods
+        run: gradle clean build -Ptarget=${{ matrix.minecraft }} --no-daemon
+
+      - name: Upload JAR files
+        uses: actions/upload-artifact@v4
+        with:
+          name: fabric-mods-${{ matrix.minecraft }}
+          path: |
+            combo-assist/build/libs/*.jar
+            hunger-tags/build/libs/*.jar
+          if-no-files-found: error
