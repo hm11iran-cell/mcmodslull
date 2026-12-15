@@ -1,6 +1,7 @@
 package dev.lull.attriptomizer;
 
 import net.minecraft.client.Minecraft;
+import dev.lull.attriptomizer.compat.ScreenCompat;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.StringWidget;
@@ -75,6 +76,6 @@ public final class AttriptomizerConfigScreen extends Screen {
     }
     @Override public void onClose() {
         AttriptomizerConfig.save();
-        Minecraft.getInstance().setScreen(parent);
+        ScreenCompat.open(parent);
     }
 }
