@@ -3,7 +3,7 @@
   "id": "lulls_attriptomizer",
   "version": "${version}",
   "name": "Lull's Attriptomizer",
-  "description": "Client-side input and tick diagnostics with configurable player render filtering.",
+  "description": "Client-side diagnostics and configurable player render filtering.",
   "authors": ["Lull"],
   "license": "MIT",
   "environment": "client",
