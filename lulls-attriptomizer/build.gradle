@@ -1,0 +1,42 @@
+plugins {
+    id 'net.fabricmc.fabric-loom'
+}
+
+def mcVersion = providers.gradleProperty('minecraft_version').get()
+def loaderVersion = providers.gradleProperty('loader_version').get()
+def fabricApiVersion = providers.gradleProperty('fabric_api_version').get()
+def modMenuVersion = providers.gradleProperty('modmenu_version').get()
+def javaVersion = providers.gradleProperty('java_version').getOrElse('25').toInteger()
+
+version = project.mod_version
+group = 'dev.lull'
+base { archivesName = "lulls-attriptomizer-mc${mcVersion}" }
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mcVersion}"
+    implementation "net.fabricmc:fabric-loader:${loaderVersion}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
+    modImplementation "com.terraformersmc:modmenu:${modMenuVersion}"
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_version', mcVersion
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version, 'minecraft_version': mcVersion
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = javaVersion
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(javaVersion) }
+    withSourcesJar()
+}
