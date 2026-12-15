@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "lulls_attriptomizer",
+  "version": "${version}",
+  "name": "Lull's Attriptomizer",
+  "description": "Client-side input and tick diagnostics with configurable player render filtering.",
+  "authors": ["Lull"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.lull.attriptomizer.AttriptomizerClient"],
+    "modmenu": ["dev.lull.attriptomizer.ModMenuIntegration"]
+  },
+  "mixins": ["attriptomizer.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "=${minecraft_version}",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": { "modmenu": "*" }
+}
