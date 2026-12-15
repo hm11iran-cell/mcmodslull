@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.lull.attriptomizer.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["EntityRenderDispatcherMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
