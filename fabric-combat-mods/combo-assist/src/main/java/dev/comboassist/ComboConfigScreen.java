@@ -1,3 +1,4 @@
+
 package dev.comboassist;
 
 import dev.comboassist.compat.ScreenCompat;
@@ -26,7 +27,15 @@ public final class ComboConfigScreen extends Screen {
     protected void init() {
         slot = 0;
         ComboConfig c = ComboConfig.INSTANCE;
-        addRenderableWidget(new StringWidget(width / 2 - 100, 10, 200, 9, getTitle(), Minecraft.getInstance().font).alignCenter());
+
+        addRenderableWidget(new StringWidget(
+                width / 2 - 100,
+                10,
+                200,
+                9,
+                getTitle(),
+                Minecraft.getInstance().font
+        ));
 
         toggle("Mod enabled", () -> c.enabled, v -> c.enabled = v);
         toggle("Click buffering", () -> c.bufferClicks, v -> c.bufferClicks = v);
@@ -38,17 +47,24 @@ public final class ComboConfigScreen extends Screen {
         toggle("Clear miss lockout", () -> c.clearMissLockout, v -> c.clearMissLockout = v);
 
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose())
-                .bounds(width / 2 - 100, height - 28, 200, 20).build());
+                .bounds(width / 2 - 100, height - 28, 200, 20)
+                .build());
     }
 
-    private int x() { return width / 2 + (slot % 2 == 0 ? -155 : 5); }
-    private int y() { return 30 + (slot / 2) * 24; }
+    private int x() {
+        return width / 2 + (slot % 2 == 0 ? -155 : 5);
+    }
+
+    private int y() {
+        return 30 + (slot / 2) * 24;
+    }
 
     private void toggle(String label, BooleanSupplier get, Consumer<Boolean> set) {
         Button b = Button.builder(Component.empty(), btn -> {
             set.accept(!get.getAsBoolean());
             btn.setMessage(Component.literal(label + ": " + (get.getAsBoolean() ? "ON" : "OFF")));
         }).bounds(x(), y(), 150, 20).build();
+
         b.setMessage(Component.literal(label + ": " + (get.getAsBoolean() ? "ON" : "OFF")));
         addRenderableWidget(b);
         slot++;
@@ -56,17 +72,28 @@ public final class ComboConfigScreen extends Screen {
 
     private void step(String label, IntSupplier get, IntConsumer set, int min, int max, int stp) {
         int x = x(), y = y();
-        Button mid = Button.builder(Component.empty(), btn -> {}).bounds(x + 22, y, 106, 20).build();
+
+        Button mid = Button.builder(Component.empty(), btn -> {})
+                .bounds(x + 22, y, 106, 20)
+                .build();
+
         mid.active = false;
+
         Runnable refresh = () -> mid.setMessage(Component.literal(label + ": " + get.getAsInt()));
         refresh.run();
+
         addRenderableWidget(Button.builder(Component.literal("-"), b -> {
-            set.accept(Math.max(min, get.getAsInt() - stp)); refresh.run();
+            set.accept(Math.max(min, get.getAsInt() - stp));
+            refresh.run();
         }).bounds(x, y, 20, 20).build());
+
         addRenderableWidget(mid);
+
         addRenderableWidget(Button.builder(Component.literal("+"), b -> {
-            set.accept(Math.min(max, get.getAsInt() + stp)); refresh.run();
+            set.accept(Math.min(max, get.getAsInt() + stp));
+            refresh.run();
         }).bounds(x + 130, y, 20, 20).build());
+
         slot++;
     }
 
