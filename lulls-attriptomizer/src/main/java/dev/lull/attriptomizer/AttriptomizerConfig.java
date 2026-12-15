@@ -55,10 +55,9 @@ public final class AttriptomizerConfig {
 
     public boolean shouldRender(Player target) {
         if (!enabled || target == null) return true;
-        Minecraft mc = Minecraft.getInstance();
-        Player self = mc.player;
+        Player self = Minecraft.getInstance().player;
         if (self == null || target == self) return true;
-        boolean selected = selectedPlayers.contains(target.getGameProfile().getName().toLowerCase(Locale.ROOT));
+        boolean selected = selectedPlayers.contains(target.getGameProfile().name().toLowerCase(Locale.ROOT));
         return switch (playerMode) {
             case SHOW_ALL -> true;
             case HIDE_ALL -> false;
