@@ -1,6 +1,7 @@
 package dev.pipboy.pixelated.page;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import org.lwjgl.glfw.GLFW;
 import dev.pipboy.pixelated.arcade.ArcadeGame;
 import dev.pipboy.pixelated.arcade.ArcadeGames;
 import dev.pipboy.pixelated.config.PipConfig;
@@ -239,16 +240,16 @@ public final class ArcadePage extends Page {
             case MENU -> {
                 if (key == InputConstants.KEY_LEFT) { selected = (selected + games.length - 1) % games.length; UiSounds.click(); return true; }
                 if (key == InputConstants.KEY_RIGHT) { selected = (selected + 1) % games.length; UiSounds.click(); return true; }
-                if (key == InputConstants.KEY_ENTER || key == InputConstants.KEY_KP_ENTER) { startGame(selected); return true; }
+                if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) { startGame(selected); return true; }
                 if (key == InputConstants.KEY_I) { showInstructions(selected); return true; }
             }
             case INSTRUCTIONS -> {
-                if (key == InputConstants.KEY_ESCAPE || key == InputConstants.KEY_ENTER || key == InputConstants.KEY_BACKSPACE) { state = State.MENU; return true; }
+                if (key == InputConstants.KEY_ESCAPE || key == GLFW.GLFW_KEY_ENTER || key == InputConstants.KEY_BACKSPACE) { state = State.MENU; return true; }
             }
             case PLAYING -> {
                 if (key == InputConstants.KEY_ESCAPE || key == InputConstants.KEY_BACKSPACE) { quitToMenu(); return true; }
                 if (current.isOver()) {
-                    if (key == InputConstants.KEY_ENTER || key == InputConstants.KEY_KP_ENTER || key == InputConstants.KEY_R) startGame(selected);
+                    if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER || key == InputConstants.KEY_R) startGame(selected);
                     return true;
                 }
                 if (key == InputConstants.KEY_P) { paused = !paused; UiSounds.click(); return true; }
