@@ -16,7 +16,7 @@ import java.util.List;
 /** SETTINGS tab. Live options are persisted in config; unavailable device-model systems are identified honestly. */
 public final class SettingsPage extends Page {
     private static final String[] CATS = {"APPEARANCE", "DEVICE", "PEEK & INVENTORY", "EFFECTS", "AUDIO", "PERFORMANCE", "CONTROLS", "ABOUT"};
-    private static final String[] CAT_STAGE = {"", "DEVICE MODEL NOT INCLUDED", "INVENTORY PANEL NOT INCLUDED", "", "", "", "USE MINECRAFT CONTROLS TO REBIND", ""};
+    private static final String[] CAT_STAGE = {"", "", "INVENTORY MINI-PANEL NOT INCLUDED", "", "", "", "USE MINECRAFT CONTROLS TO REBIND", ""};
 
     private final Button[] catButtons = new Button[CATS.length];
     private final List<List<Widget>> groups = new ArrayList<>();
@@ -60,6 +60,18 @@ public final class SettingsPage extends Page {
         }));
         device.add(new Toggle(cx + 4, y + 52, 240, "SHOW OWNER NAME", cfg.showOwner, v -> {
             cfg.showOwner = v; PipConfig.markDirty();
+        }));
+        device.add(new Toggle(cx + 4, y + 72, 240, "SHOW DEVICE ON ARM", cfg.showDeviceOnArm, v -> {
+            cfg.showDeviceOnArm = v; PipConfig.markDirty();
+        }));
+        device.add(new Toggle(cx + 4, y + 92, 240, "FIRST-PERSON WRIST CHECK", cfg.showDeviceFirstPerson, v -> {
+            cfg.showDeviceFirstPerson = v; PipConfig.markDirty();
+        }));
+        device.add(new Toggle(cx + 4, y + 112, 240, "THIRD-PERSON ARM POSE", cfg.showDeviceThirdPerson, v -> {
+            cfg.showDeviceThirdPerson = v; PipConfig.markDirty();
+        }));
+        device.add(new Toggle(cx + 4, y + 132, 240, "WEAR ON LEFT ARM", cfg.deviceArmLeft, v -> {
+            cfg.deviceArmLeft = v; PipConfig.markDirty();
         }));
 
         // ---- PEEK ----
