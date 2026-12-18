@@ -55,7 +55,7 @@ public final class StatPage extends Page {
         c.text("OWNER: " + p.getName().getString(), x + 244, y + 30, Theme.C3);
         c.text("DIMENSION: " + p.level().dimension().identifier(), x + 244, y + 46, Theme.C2);
         c.text("FACING: " + facing(p.getYRot()), x + 244, y + 62, Theme.C3);
-        c.text("DAY: " + (p.level().getLevelData().getDayTime() / 24000L) + "   TIME: " + (p.level().getDayTime() % 24000L), x + 244, y + 78, Theme.C2);
+        c.text("DAY: " + (p.level().getDefaultClockTime() / 24000L) + "   TIME: " + (p.level().getDefaultClockTime() % 24000L), x + 244, y + 78, Theme.C2);
 
         c.text("ARMOR DURABILITY", x + 244, y + 102, Theme.HI);
         int row = 0;
