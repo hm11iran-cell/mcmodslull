@@ -1,6 +1,7 @@
 package dev.pipboy.pixelated.widget;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import org.lwjgl.glfw.GLFW;
 import dev.pipboy.pixelated.gfx.Canvas;
 import dev.pipboy.pixelated.gfx.Icon;
 import dev.pipboy.pixelated.gfx.PixelFrame;
@@ -101,7 +102,7 @@ public final class ScrollList extends Widget {
     @Override public boolean keyPressed(int key) {
         if (!focused || source.size() == 0) return false;
         if (key == InputConstants.KEY_DOWN) { selected = Math.min(source.size() - 1, selected + 1); ensureVisible(); return true; }
-        if (key == InputConstants.KEY_ENTER || key == InputConstants.KEY_KP_ENTER) { if (selected >= 0 && onActivate != null) onActivate.accept(selected); return true; }
+        if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) { if (selected >= 0 && onActivate != null) onActivate.accept(selected); return true; }
         if (key == InputConstants.KEY_UP) { selected = Math.max(0, selected < 0 ? 0 : selected - 1); ensureVisible(); return true; }
         return false;
     }
