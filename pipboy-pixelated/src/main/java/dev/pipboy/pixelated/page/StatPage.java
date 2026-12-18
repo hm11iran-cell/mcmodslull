@@ -6,6 +6,7 @@ import dev.pipboy.pixelated.gfx.PixelFrame;
 import dev.pipboy.pixelated.theme.Theme;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
 /** Live STAT dashboard: vitals, coordinates, environment hints, held item and armor durability. */
@@ -52,13 +53,15 @@ public final class StatPage extends Page {
         c.text(held.isEmpty() ? "" : "STACK " + held.getCount(), x + 12, y + 222, Theme.C2);
 
         c.text("OWNER: " + p.getName().getString(), x + 244, y + 30, Theme.C3);
-        c.text("DIMENSION: " + p.level().dimension().location(), x + 244, y + 46, Theme.C2);
+        c.text("DIMENSION: " + p.level().dimension().identifier(), x + 244, y + 46, Theme.C2);
         c.text("FACING: " + facing(p.getYRot()), x + 244, y + 62, Theme.C3);
-        c.text("DAY: " + (p.level().getDayTime() / 24000L) + "   TIME: " + (p.level().getDayTime() % 24000L), x + 244, y + 78, Theme.C2);
+        c.text("DAY: " + (p.level().getLevelData().getDayTime() / 24000L) + "   TIME: " + (p.level().getDayTime() % 24000L), x + 244, y + 78, Theme.C2);
 
         c.text("ARMOR DURABILITY", x + 244, y + 102, Theme.HI);
         int row = 0;
-        for (ItemStack armor : p.getArmorSlots()) {
+        EquipmentSlot[] armorSlots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        for (EquipmentSlot slot : armorSlots) {
+            ItemStack armor = p.getItemBySlot(slot);
             int yy = y + 119 + row * 22;
             String name = armor.isEmpty() ? "EMPTY SLOT" : armor.getHoverName().getString();
             if (name.length() > 18) name = name.substring(0, 15) + "...";
