@@ -1,12 +1,11 @@
 package dev.pipboy.pixelated.gfx;
 
-import dev.pipboy.pixelated.theme.Theme;
 import net.minecraft.network.chat.Component;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Bounded LRU cache of styled Components so draw calls do not allocate for repeated strings. */
+/** Bounded LRU of plain vanilla-font Components. The old forced bitmap font rendered unreadable placeholders on some clients. */
 public final class TextCache {
     private TextCache() {}
 
@@ -19,7 +18,7 @@ public final class TextCache {
     public static Component get(String s) {
         Component c = CACHE.get(s);
         if (c == null) {
-            c = Component.literal(s).withStyle(Theme.FONT_STYLE);
+            c = Component.literal(s);
             CACHE.put(s, c);
         }
         return c;
