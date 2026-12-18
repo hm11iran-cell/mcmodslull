@@ -1,6 +1,7 @@
 package dev.pipboy.pixelated.screen;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import org.lwjgl.glfw.GLFW;
 import dev.pipboy.pixelated.config.PipConfig;
 import dev.pipboy.pixelated.gfx.Canvas;
 import dev.pipboy.pixelated.gfx.Icon;
@@ -310,7 +311,7 @@ public final class PipBoyScreen extends Screen {
             if (key == InputConstants.KEY_ESCAPE) { closeSearch(); return true; }
             if (searchList.keyPressed(key)) return true;
             if (key == InputConstants.KEY_DOWN || key == InputConstants.KEY_UP) { setFocus(searchList); return searchList.keyPressed(key); }
-            if (key == InputConstants.KEY_ENTER || key == InputConstants.KEY_KP_ENTER) {
+            if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
                 if (searchList.selected < 0 && searchSource.size() > 0) searchList.selected = 0;
                 if (searchList.selected >= 0) activateSearch(searchList.selected);
                 return true;
