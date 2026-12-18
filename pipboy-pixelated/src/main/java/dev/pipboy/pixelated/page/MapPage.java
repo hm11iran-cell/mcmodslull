@@ -63,7 +63,7 @@ public final class MapPage extends Page {
         LocalPlayer p = Minecraft.getInstance().player;
         if (p == null) c.textCentered("NO WORLD DATA", mapX + mapW / 2, mapY + mapH / 2, Theme.C2);
         else {
-            c.text("DIMENSION: " + p.level().dimension().location(), mapX + 8, mapY + 8, Theme.C2);
+            c.text("DIMENSION: " + p.level().dimension().identifier(), mapX + 8, mapY + 8, Theme.C2);
             int cx = mapX + mapW / 2, cy = mapY + mapH / 2 + 5;
             int step = 18 / zoom;
             for (int i = -6; i <= 6; i++) {
@@ -72,7 +72,7 @@ public final class MapPage extends Page {
             }
             c.icon(Icon.ARROW_U, cx - 4, cy - 4, Theme.HI);
             c.text("YOU  " + (int) p.getX() + " / " + (int) p.getZ(), mapX + 8, mapY + mapH - 18, Theme.C3);
-            String dimension = p.level().dimension().location().toString();
+            String dimension = p.level().dimension().identifier().toString();
             for (int i = 0; i < cfg().waypoints.size(); i++) {
                 PipConfig.WaypointEntry wp = cfg().waypoints.get(i);
                 if (!dimension.equals(wp.dimension)) continue;
@@ -100,7 +100,7 @@ public final class MapPage extends Page {
         }
         if (p != null && !cfg().trackedWaypoint.isEmpty()) {
             for (PipConfig.WaypointEntry wp : cfg().waypoints) {
-                if (wp.name.equals(cfg().trackedWaypoint) && wp.dimension.equals(p.level().dimension().location().toString())) {
+                if (wp.name.equals(cfg().trackedWaypoint) && wp.dimension.equals(p.level().dimension().identifier().toString())) {
                     double d = Math.sqrt(Math.pow(wp.x - p.getX(), 2) + Math.pow(wp.y - p.getY(), 2) + Math.pow(wp.z - p.getZ(), 2));
                     c.text("TRACK " + wp.name + "  " + (int) d + "M", x + 12, y + h - 18, Theme.AMBER_CAUTION);
                     break;
