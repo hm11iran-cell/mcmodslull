@@ -3,6 +3,7 @@ package dev.pipboy.pixelated.screen;
 import com.mojang.blaze3d.platform.InputConstants;
 import org.lwjgl.glfw.GLFW;
 import dev.pipboy.pixelated.config.PipConfig;
+import dev.pipboy.pixelated.ClientStatus;
 import dev.pipboy.pixelated.gfx.Canvas;
 import dev.pipboy.pixelated.gfx.Icon;
 import dev.pipboy.pixelated.gfx.PixelFrame;
@@ -224,7 +225,10 @@ public final class PipBoyScreen extends Screen {
         canvas.text(hpText, 262, by, Theme.C3);
         canvas.text(clockText, 322, by, Theme.C3);
         canvas.text(String.format(Locale.ROOT, "CPU %.2fMS", surface.avgFrameMs()), 366, by, Theme.C1);
-        canvas.icon(Icon.LED, Layout.VIRTUAL_W - 20, by, 0xFF3CD65A);
+        int danger = ClientStatus.dangerLevel();
+        int ledColor = !PipConfig.get().dangerLedEnabled ? Theme.C0
+                : danger >= 2 ? Theme.WARN : danger == 1 ? Theme.AMBER_CAUTION : 0xFF3CD65A;
+        canvas.icon(Icon.LED, Layout.VIRTUAL_W - 20, by, ledColor);
 
         if (!PipConfig.get().reducedMotion && !PipConfig.get().performanceMode) transition.render(canvas, Page.PX, Page.PY, Page.PW, Page.PH);
 
