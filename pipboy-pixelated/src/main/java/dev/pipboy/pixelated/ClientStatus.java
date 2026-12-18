@@ -46,7 +46,7 @@ public final class ClientStatus {
         else if (candidate < 2 && hostileCount16 > 0) candidate = 1;
 
         if (candidate < 2 && player.getFoodData().getFoodLevel() <= 6) candidate = 1;
-        String dimension = player.level().dimension().location().toString();
+        String dimension = player.level().dimension().identifier().toString();
         if (candidate < 1 && !"minecraft:overworld".equals(dimension)) candidate = 1;
 
         ItemStack held = player.getMainHandItem();
