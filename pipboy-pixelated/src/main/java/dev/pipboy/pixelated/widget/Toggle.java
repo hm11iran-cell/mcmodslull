@@ -30,7 +30,7 @@ public final class Toggle extends Widget {
 
     @Override public boolean mouseClicked(int mx, int my, int b) {
         if (b == 0 && enabled && contains(mx, my)) {
-            on = !on; UiSounds.click();
+            on = !on; UiSounds.lever();
             if (onChange != null) onChange.accept(on);
             return true;
         }

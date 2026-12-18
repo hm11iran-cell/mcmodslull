@@ -65,6 +65,24 @@ public final class Canvas {
         text(s, cx - textWidth(s) / 2, y, argb);
     }
 
+    /** Greedy word wrap into at most maxLines lines. Allocates; call at build time, not per frame. */
+    public String[] wrap(String s, int maxW, int maxLines) {
+        java.util.ArrayList<String> out = new java.util.ArrayList<>();
+        StringBuilder line = new StringBuilder();
+        for (String word : s.split(" ")) {
+            String trial = line.length() == 0 ? word : line + " " + word;
+            if (line.length() > 0 && textWidth(trial) > maxW) { out.add(line.toString()); line.setLength(0); line.append(word); }
+            else { line.setLength(0); line.append(trial); }
+        }
+        if (line.length() > 0) out.add(line.toString());
+        while (out.size() > maxLines) out.remove(out.size() - 1);
+        return out.toArray(new String[0]);
+    }
+
+    public void outline(int x, int y, int w, int h, int argb) {
+        hline(x, y, w, argb); hline(x, y + h - 1, w, argb); vline(x, y, h, argb); vline(x + w - 1, y, h, argb);
+    }
+
     // ---- icons (white atlas, tinted by the given ARGB color) ----
     public void icon(Icon icon, int x, int y, int argb) {
         g.blit(RenderPipelines.GUI_TEXTURED, ICONS_TEX, x, y, (float) icon.u, (float) icon.v,

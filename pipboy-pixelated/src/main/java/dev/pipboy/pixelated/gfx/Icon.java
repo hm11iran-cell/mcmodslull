@@ -6,7 +6,7 @@ public enum Icon {
     STAR, BOOKMARK, ARROW_L, ARROW_R, ARROW_U, ARROW_D, CLOSE, PLAY,
     PAUSE, NEXT, PREV, VOLUME, LOCK, WARNING, LED, HEART,
     HUNGER, XP, COMPASS, WAYPOINT, NOTE, CHECK_OFF, CHECK_ON, FOLDER,
-    COVER, LEVER_ON, LEVER_OFF;
+    COVER, LEVER_ON, LEVER_OFF, ARCADE;
 
     public static final int CELL = 8;
     public static final int COLUMNS = 8;

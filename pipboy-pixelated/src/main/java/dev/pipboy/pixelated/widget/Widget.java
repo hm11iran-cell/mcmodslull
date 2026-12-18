@@ -20,6 +20,7 @@ public abstract class Widget {
     public boolean mouseDragged(int mx, int my, int button) { return false; }
     public boolean mouseScrolled(int mx, int my, double amount) { return false; }
     public boolean keyPressed(int key) { return false; }
+    public boolean keyReleased(int key) { return false; }
     public boolean charTyped(int codePoint) { return false; }
     public boolean focusable() { return false; }
     public void setFocused(boolean focused) {}

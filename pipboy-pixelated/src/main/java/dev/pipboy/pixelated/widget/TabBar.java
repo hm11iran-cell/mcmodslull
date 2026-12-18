@@ -24,7 +24,7 @@ public final class TabBar extends Widget {
     public void select(int i) {
         int n = labels.length;
         int ni = ((i % n) + n) % n;
-        if (ni != active) { active = ni; UiSounds.click(); if (onChange != null) onChange.accept(active); }
+        if (ni != active) { active = ni; UiSounds.tab(); if (onChange != null) onChange.accept(active); }
     }
 
     @Override
@@ -42,7 +42,7 @@ public final class TabBar extends Widget {
             }
             int col = act ? Theme.HI : Theme.C2;
             c.icon(icons[i], tx + 3, y + 5, col);
-            if (tw >= 44) c.text(labels[i], tx + 13, y + 5, col);
+            if (c.textWidth(labels[i]) + 16 <= tw) c.text(labels[i], tx + 13, y + 5, col);
         }
     }
 

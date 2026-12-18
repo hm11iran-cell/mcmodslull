@@ -1,0 +1,66 @@
+{
+  "ui.click": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:ui/click",
+        "stream": false
+      }
+    ]
+  },
+  "ui.tab": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:ui/tab",
+        "stream": false
+      }
+    ]
+  },
+  "ui.lever": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:ui/lever",
+        "stream": false
+      }
+    ]
+  },
+  "ui.boot": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:ui/boot",
+        "stream": false
+      }
+    ]
+  },
+  "arcade.blip": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:ui/blip",
+        "stream": false
+      }
+    ]
+  },
+  "arcade.blip2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:ui/blip2",
+        "stream": false
+      }
+    ]
+  },
+  "arcade.over": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:ui/over",
+        "stream": false
+      }
+    ]
+  },
+  "ui.error": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:ui/error",
+        "stream": false
+      }
+    ]
+  }
+}

@@ -14,6 +14,8 @@ public final class ScrollList extends Widget {
     public int selected = -1;
     public int offset;
     public String emptyText = "NO MATCHES";
+    public boolean showStars = true;
+    public java.util.function.IntConsumer onActivate;
     private boolean focused;
     private boolean draggingThumb;
 
@@ -45,7 +47,7 @@ public final class ScrollList extends Widget {
             if (sel) { c.fill(x + 2, ry, listW, Theme.ROW_H, Theme.C3); }
             else if (hover) { c.fill(x + 2, ry, listW, Theme.ROW_H, Theme.C0); }
             int fg = sel ? Theme.BG : Theme.C3;   // selected row inverts colors
-            c.icon(source.favorite(i) ? Icon.STAR : Icon.CHECK_OFF, x + listW - 8, ry + 2, sel ? Theme.BG : (source.favorite(i) ? Theme.AMBER_CAUTION : Theme.C1));
+            if (showStars) c.icon(source.favorite(i) ? Icon.STAR : Icon.CHECK_OFF, x + listW - 8, ry + 2, sel ? Theme.BG : (source.favorite(i) ? Theme.AMBER_CAUTION : Theme.C1));
             c.text(source.get(i), x + 5, ry + 2, fg);
         }
         // scrollbar: track, notched thumb
@@ -82,8 +84,10 @@ public final class ScrollList extends Widget {
         int i = offset + r;
         if (r >= 0 && r < rows() && i < source.size()) {
             int listW = w - Theme.SCROLLBAR_W - 4;
-            if (mx >= x + listW - 9 && mx < x + listW + 1) source.toggleFavorite(i);
+            boolean star = showStars && mx >= x + listW - 9 && mx < x + listW + 1;
+            if (star) source.toggleFavorite(i);
             selected = i;
+            if (!star && onActivate != null) onActivate.accept(i);
         }
         return true;
     }
@@ -97,6 +101,7 @@ public final class ScrollList extends Widget {
     @Override public boolean keyPressed(int key) {
         if (!focused || source.size() == 0) return false;
         if (key == InputConstants.KEY_DOWN) { selected = Math.min(source.size() - 1, selected + 1); ensureVisible(); return true; }
+        if (key == InputConstants.KEY_ENTER || key == InputConstants.KEY_KP_ENTER) { if (selected >= 0 && onActivate != null) onActivate.accept(selected); return true; }
         if (key == InputConstants.KEY_UP) { selected = Math.max(0, selected < 0 ? 0 : selected - 1); ensureVisible(); return true; }
         return false;
     }
