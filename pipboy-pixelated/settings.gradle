@@ -1,0 +1,12 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    plugins {
+        // Unobfuscated Loom plugin id used for Minecraft 26.x (no mappings, no remap).
+        id 'net.fabricmc.fabric-loom' version '1.15.5'
+    }
+}
+rootProject.name = 'pipboy-pixelated'

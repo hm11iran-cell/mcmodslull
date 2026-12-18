@@ -1,0 +1,25 @@
+plugins {
+    id 'net.fabricmc.fabric-loom'
+}
+
+version = project.mod_version
+base { archivesName = "pipboy-pixelated-mc${project.minecraft_version}" }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    // 26.x is unobfuscated: plain implementation, no mod* configurations, no remapping.
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'mc_range', project.mc_range
+    inputs.property 'java_version', project.java_version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version, 'mc_range': project.mc_range, 'java_version': project.java_version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = project.java_version.toInteger() }
+java { withSourcesJar() }

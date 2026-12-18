@@ -1,0 +1,18 @@
+{
+  "key.categories.pipboy_pixelated": "Pip-Boy Pixelated",
+  "key.pipboy_pixelated.open": "Open Pip-Boy (Stage 0 showcase)",
+  "pipboy.title": "PIP-BOY PIXELATED",
+  "pipboy.pip": "PIP = Person Information Processor",
+  "pipboy.showcase.title": "STAGE 0 - WIDGET SHOWCASE",
+  "pipboy.tab.stat": "STAT",
+  "pipboy.tab.items": "ITEMS",
+  "pipboy.tab.map": "MAP",
+  "pipboy.tab.data": "DATA",
+  "pipboy.tab.radio": "RADIO",
+  "pipboy.tab.guide": "GUIDE",
+  "pipboy.tab.settings": "SETTINGS",
+  "pipboy.search.placeholder": "Search items...",
+  "pipboy.search.tooltip": "Search everything (Ctrl+K)",
+  "pipboy.empty": "NO MATCHES",
+  "pipboy.about.inspiration": "Inspired by the Pip-Boy from the Fallout series. Not affiliated with or endorsed by Bethesda Softworks, ZeniMax Media or Microsoft. Fallout and Pip-Boy are trademarks of their respective owners. This mod contains no Fallout assets."
+}
