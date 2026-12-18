@@ -53,7 +53,7 @@ public final class ShowcaseScreen extends Screen {
         tabs = new TabBar(8, 6, 380, labels, TAB_ICONS, i -> { transition.start(); refreshTabLabel(); });
         roots.add(tabs);
 
-        Button searchBtn = new Button(394, 6, 78, 18, "", () -> { setFocus(search); }).icon(Icon.SEARCH).keycap("Ctrl+K");
+        Button searchBtn = new Button(394, 6, 78, 18, "", this::focusSearch).icon(Icon.SEARCH).keycap("Ctrl+K");
         searchBtn.tooltip = I18n.get("pipboy.search.tooltip");
         roots.add(searchBtn); hoverables.add(searchBtn);
 
@@ -146,6 +146,8 @@ public final class ShowcaseScreen extends Screen {
     private void refreshTabLabel() {
         activeTabLabel.text = "ACTIVE TAB: " + tabs.labels[tabs.active];
     }
+
+    private void focusSearch() { setFocus(search); }
 
     private void setFocus(Widget w) {
         if (focused != null) focused.setFocused(false);
