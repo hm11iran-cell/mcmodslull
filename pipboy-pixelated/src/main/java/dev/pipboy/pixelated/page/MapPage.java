@@ -34,7 +34,7 @@ public final class MapPage extends Page {
         w.x = (int) Math.floor(p.getX());
         w.y = (int) Math.floor(p.getY());
         w.z = (int) Math.floor(p.getZ());
-        w.dimension = p.level().dimension().location().toString();
+        w.dimension = p.level().dimension().identifier().toString();
         cfg().waypoints.add(w);
         selected = cfg().waypoints.size() - 1;
         name.clear();
