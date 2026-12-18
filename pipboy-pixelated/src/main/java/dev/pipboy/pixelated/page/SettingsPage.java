@@ -13,7 +13,7 @@ import net.minecraft.client.Minecraft;
 import java.util.ArrayList;
 import java.util.List;
 
-/** SETTINGS tab. Live options are persisted in config; unavailable device-model systems are identified honestly. */
+/** SETTINGS tab. Wrist computer, display and animation options are persisted in the client config. */
 public final class SettingsPage extends Page {
     private static final String[] CATS = {"APPEARANCE", "DEVICE", "PEEK & INVENTORY", "EFFECTS", "AUDIO", "PERFORMANCE", "CONTROLS", "ABOUT"};
     private static final String[] CAT_STAGE = {"", "", "INVENTORY MINI-PANEL NOT INCLUDED", "", "", "", "USE MINECRAFT CONTROLS TO REBIND", ""};
@@ -60,6 +60,18 @@ public final class SettingsPage extends Page {
         }));
         device.add(new Toggle(cx + 4, y + 52, 240, "SHOW OWNER NAME", cfg.showOwner, v -> {
             cfg.showOwner = v; PipConfig.markDirty();
+        }));
+        device.add(new Toggle(cx + 4, y + 72, 240, "SHOW DEVICE ON ARM", cfg.showDeviceOnArm, v -> {
+            cfg.showDeviceOnArm = v; PipConfig.markDirty();
+        }));
+        device.add(new Toggle(cx + 4, y + 92, 240, "FIRST-PERSON WRIST CHECK", cfg.showDeviceFirstPerson, v -> {
+            cfg.showDeviceFirstPerson = v; PipConfig.markDirty();
+        }));
+        device.add(new Toggle(cx + 4, y + 112, 240, "THIRD-PERSON ARM POSE", cfg.showDeviceThirdPerson, v -> {
+            cfg.showDeviceThirdPerson = v; PipConfig.markDirty();
+        }));
+        device.add(new Toggle(cx + 4, y + 132, 240, "WEAR ON LEFT ARM", cfg.deviceArmLeft, v -> {
+            cfg.deviceArmLeft = v; PipConfig.markDirty();
         }));
         device.add(new Toggle(cx + 4, y + 72, 240, "SHOW DEVICE ON ARM", cfg.showDeviceOnArm, v -> {
             cfg.showDeviceOnArm = v; PipConfig.markDirty();
@@ -142,7 +154,7 @@ public final class SettingsPage extends Page {
         if (cat == 0) c.text("THEME PRESET", cx + 8, y + 22, Theme.C2);
         if (cat == 7) {
             for (int i = 0; i < aboutLines.length; i++) c.text(aboutLines[i], cx + 8, y + 30 + i * 10, Theme.C3);
-            c.text("VERSION 0.3.0-beta1  MC 26.1.2", cx + 8, y + 30 + aboutLines.length * 10 + 8, Theme.C2);
+            c.text("VERSION 0.4.0-beta2  MC 26.1.2", cx + 8, y + 30 + aboutLines.length * 10 + 8, Theme.C2);
             c.text("RADIO CURRENTLY OPENS TRACKS IN AN EXTERNAL PLAYER.", cx + 8, y + 30 + aboutLines.length * 10 + 20, Theme.C1);
         } else if (groups.get(cat).isEmpty()) {
             c.text(CAT_STAGE[cat].isEmpty() ? "NO OPTIONS IN THIS CATEGORY YET" : CAT_STAGE[cat], cx + 8, y + 40, Theme.C2);

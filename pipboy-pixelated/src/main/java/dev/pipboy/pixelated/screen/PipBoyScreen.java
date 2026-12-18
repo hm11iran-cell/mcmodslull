@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import org.lwjgl.glfw.GLFW;
 import dev.pipboy.pixelated.config.PipConfig;
 import dev.pipboy.pixelated.ClientStatus;
+import dev.pipboy.pixelated.WristAnimation;
 import dev.pipboy.pixelated.gfx.Canvas;
 import dev.pipboy.pixelated.gfx.Icon;
 import dev.pipboy.pixelated.gfx.PixelFrame;
@@ -162,7 +163,13 @@ public final class PipBoyScreen extends Screen {
         UiSounds.click();
     }
 
-    private void finishClose() { arcade.onClose(); PipConfig.markDirty(); super.onClose(); }
+    private void finishClose() {
+        arcade.onClose();
+        PipConfig.markDirty();
+        if (PipConfig.get().showDeviceOnArm) WristAnimation.beginLower();
+        else WristAnimation.reset();
+        super.onClose();
+    }
 
     @Override public boolean isPauseScreen() { return false; }
 

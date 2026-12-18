@@ -52,6 +52,10 @@ public final class PipConfig {
     public boolean showDeviceFirstPerson = true;
     public boolean showDeviceThirdPerson = true;
     public boolean deviceArmLeft = false;
+    public boolean showDeviceOnArm = true;
+    public boolean showDeviceFirstPerson = true;
+    public boolean showDeviceThirdPerson = true;
+    public boolean deviceArmLeft = false;
 
     public static final class NoteEntry {
         public String title = "Untitled";

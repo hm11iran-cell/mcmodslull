@@ -56,3 +56,8 @@ Place music you have the right to use in `.minecraft/pipboy_pixelated/music/`, t
 ## Resource-pack overrides and credits
 
 All custom assets are placed in resource-pack-compatible paths under `assets/pipboy_pixelated/`. Preserve the icon atlas cell order described in `gfx/Icon.java` when replacing the atlas. See [CREDITS.md](CREDITS.md) for asset and library licenses.
+
+
+## Wrist device (0.4.0-beta2)
+
+The device is an original low-poly Minecraft-style forearm computer built from cuboids and a custom 64x64 pixel texture. Press **P** to raise the wrist, look down toward its display, then open the full screen. Closing the UI lowers the arm again. The wrist pose is supported in first person (pixel-art close-up overlay) and third person (animated avatar arm with the 3D cuff). In **SETTINGS > DEVICE**, toggle the device, first-person check, third-person pose, and left/right arm placement. It is client-side: it does not need server installation.

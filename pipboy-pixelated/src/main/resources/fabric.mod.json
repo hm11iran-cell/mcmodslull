@@ -7,6 +7,12 @@
   "authors": ["Pip-Boy Pixelated contributors"],
   "license": "MIT",
   "environment": "client",
+  "mixins": [
+    {
+      "config": "pipboy_pixelated.mixins.json",
+      "environment": "client"
+    }
+  ],
   "entrypoints": {
     "client": ["dev.pipboy.pixelated.PipBoyPixelatedClient"]
   },

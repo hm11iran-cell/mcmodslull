@@ -5,6 +5,7 @@
 | Pixel font `font/terminal.png` (5x7 glyph set) | Drawn for this project by the Pip-Boy Pixelated contributors (`tools/gen_assets.py`) | CC0 1.0 |
 | Icon atlas `textures/gui/icons.png` (8x8 icons) | Drawn for this project (`tools/gen_assets.py`) | CC0 1.0 |
 | UI sound effects (`sounds/ui/*.ogg`) | Original procedural synthesis in `tools/gen_sounds.py` | CC0 1.0 |
+| Wrist device geometry and 64x64 texture | Original project artwork generated for this build | CC0 1.0 |
 | Mod source code | Pip-Boy Pixelated contributors | MIT |
 | Fabric Loader and Fabric API | FabricMC | Apache-2.0 |
 | Fabric Loom | FabricMC | MIT |
