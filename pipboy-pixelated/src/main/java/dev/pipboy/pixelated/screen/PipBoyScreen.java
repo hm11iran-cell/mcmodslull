@@ -51,7 +51,7 @@ public final class PipBoyScreen extends Screen {
     // search overlay
     private boolean searchOpen;
     private final TextField searchField = new TextField(104, 76, 272, "Search everything...");
-    private final SearchSource searchSource = new SearchSource();
+    private final SearchSource searchSource;
     private final ScrollList searchList;
 
     private Widget focused;
@@ -72,6 +72,8 @@ public final class PipBoyScreen extends Screen {
         tabs = new TabBar(8, 6, 464, TAB_NAMES, TAB_ICONS, i -> { transition.start(); onTabChanged(); });
 
         arcade = new ArcadePage(canvas);
+        // SearchSource indexes arcade games, so create it only after ArcadePage exists.
+        searchSource = new SearchSource();
         pages[0] = new StatPage();
         pages[1] = new ComingPage("ITEMS", Icon.ITEMS, "STAGE 3", "Searchable item database", "Recipes, loot and obtain guide", "Recipe tree calculator");
         pages[2] = new ComingPage("MAP", Icon.MAP, "STAGE 8", "Explored-area map and waypoints", "Dimension selector with 8:1 Nether");
