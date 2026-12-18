@@ -19,7 +19,7 @@ import net.minecraft.world.entity.HumanoidArm;
 public final class WristDeviceLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(
             "pipboy_pixelated", "textures/entity/wrist_device.png");
-    private static final RenderType RENDER_TYPE = RenderTypes.entityCutoutNoCull(TEXTURE);
+    private static final RenderType RENDER_TYPE = RenderTypes.entityCutout(TEXTURE);
     private static final ModelPart DEVICE = WristDeviceModel.baked();
 
     @SuppressWarnings("unchecked")
@@ -31,7 +31,7 @@ public final class WristDeviceLayer extends RenderLayer<AvatarRenderState, Playe
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int packedLight,
                        AvatarRenderState state, float yRot, float xRot) {
         PipConfig cfg = PipConfig.get();
-        if (!cfg.showDeviceOnArm || !cfg.showDeviceThirdPerson || state.invisible) return;
+        if (!cfg.showDeviceOnArm || !cfg.showDeviceThirdPerson || state.isInvisible) return;
 
         HumanoidArm arm = cfg.deviceArmLeft ? HumanoidArm.LEFT : HumanoidArm.RIGHT;
         ModelPart armPart = getParentModel().getArm(arm);
