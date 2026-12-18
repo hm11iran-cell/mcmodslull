@@ -41,6 +41,13 @@ public final class PipConfig {
     public List<String> favoriteItems = new ArrayList<>();
     public String trackedWaypoint = "";
     public boolean autoDeathWaypoint = true;
+    public boolean peekEnabled = true;
+    public boolean peekLeft = false;
+    public boolean dangerLedEnabled = true;
+    public boolean showOwner = true;
+    public boolean scanlinesEnabled = false;
+    public boolean reducedMotion = false;
+    public boolean performanceMode = false;
 
     public static final class NoteEntry {
         public String title = "Untitled";
