@@ -30,14 +30,13 @@ import java.util.Locale;
  * and the Ctrl+K search overlay. Everything is drawn at 480x360 with an exact integer scale.
  */
 public final class PipBoyScreen extends Screen {
-    private static final String[] TAB_NAMES = {"STAT", "ITEMS", "MAP", "DATA", "RADIO", "GUIDE", "ARCADE", "SETTINGS"};
-    private static final Icon[] TAB_ICONS = {Icon.STAT, Icon.ITEMS, Icon.MAP, Icon.DATA, Icon.RADIO, Icon.GUIDE, Icon.ARCADE, Icon.SETTINGS};
-    private static final int TAB_ITEMS = 1, TAB_MAP = 2, TAB_DATA = 3, TAB_RADIO = 4, TAB_ARCADE = 6, TAB_SETTINGS = 7;
+    private static final String[] TAB_NAMES = {"STAT", "ITEMS", "ENCH", "MAP", "DATA", "RADIO", "GAMES", "GUIDE", "SET"};
+    private static final Icon[] TAB_ICONS = {Icon.STAT, Icon.ITEMS, Icon.LOCK, Icon.MAP, Icon.DATA, Icon.RADIO, Icon.ARCADE, Icon.GUIDE, Icon.SETTINGS};
+    private static final int TAB_ITEMS = 1, TAB_ENCHANTS = 2, TAB_MAP = 3, TAB_DATA = 4, TAB_RADIO = 5, TAB_ARCADE = 6, TAB_GUIDE = 7, TAB_SETTINGS = 8;
     private static final int BOOT_MS = 1200, CLOSE_STEPS = 4, CLOSE_STEP_MS = 55;
 
     private static boolean booted;   // boot animation plays once per game session
 
-    private final PipConfig cfg = PipConfig.get();
     private final Canvas canvas = new Canvas();
     private final ScreenSurface surface = new ScreenSurface();
     private final Tooltip tooltip = new Tooltip();
@@ -65,7 +64,7 @@ public final class PipBoyScreen extends Screen {
     public PipBoyScreen() {
         super(Component.literal("Pip-Boy Pixelated"));
         PipConfig.apply();
-        booting = cfg.bootAnimation && !booted;
+        booting = PipConfig.get().bootAnimation && !booted;
         booted = true;
         if (booting) UiSounds.boot();
 
@@ -75,20 +74,21 @@ public final class PipBoyScreen extends Screen {
         // SearchSource indexes arcade games, so create it only after ArcadePage exists.
         searchSource = new SearchSource();
         pages[0] = new StatPage();
-        pages[1] = new ComingPage("ITEMS", Icon.ITEMS, "STAGE 3", "Searchable item database", "Recipes, loot and obtain guide", "Recipe tree calculator");
-        pages[2] = new ComingPage("MAP", Icon.MAP, "STAGE 8", "Explored-area map and waypoints", "Dimension selector with 8:1 Nether");
-        pages[3] = new ComingPage("DATA", Icon.DATA, "STAGE 8", "Notes, to-do list and log", "Rich-text editor (Stage 2)");
-        pages[4] = new ComingPage("RADIO", Icon.RADIO, "STAGE 7", "OGG and MP3 streaming", "Cover art and user lyrics");
-        pages[5] = new ComingPage("GUIDE", Icon.GUIDE, "STAGE 11", "How to Play Minecraft", "Mechanics encyclopedia and registry browsers");
+        pages[TAB_ITEMS] = new ItemsPage();
+        pages[TAB_ENCHANTS] = new EnchantsPage();
+        pages[TAB_MAP] = new MapPage();
+        pages[TAB_DATA] = new DataPage();
+        pages[TAB_RADIO] = new RadioPage();
         pages[TAB_ARCADE] = arcade;
+        pages[TAB_GUIDE] = new GuidePage();
         pages[TAB_SETTINGS] = new SettingsPage(canvas);
 
         // shortcut row: icon buttons with keycap hints (Search, Quick Note, Settings, Map, Radio, Items, Close)
         addShortcut("SEARCH", Icon.SEARCH, "Ctrl+K", "Search everything (Ctrl+K)", () -> openSearch());
         addShortcut("NOTE", Icon.NOTE, "N", "Quick note (opens DATA for now)", () -> tabs.select(TAB_DATA));
-        addShortcut("SETTINGS", Icon.SETTINGS, "8", "Settings", () -> tabs.select(TAB_SETTINGS));
-        addShortcut("MAP", Icon.MAP, "3", "Map", () -> tabs.select(TAB_MAP));
-        addShortcut("RADIO", Icon.RADIO, "5", "Radio", () -> tabs.select(TAB_RADIO));
+        addShortcut("SETTINGS", Icon.SETTINGS, "9", "Settings", () -> tabs.select(TAB_SETTINGS));
+        addShortcut("MAP", Icon.MAP, "4", "Map", () -> tabs.select(TAB_MAP));
+        addShortcut("RADIO", Icon.RADIO, "6", "Radio", () -> tabs.select(TAB_RADIO));
         addShortcut("ITEMS", Icon.ITEMS, "2", "Items", () -> tabs.select(TAB_ITEMS));
         addShortcut("CLOSE", Icon.CLOSE, "Esc", "Close (Esc)", this::onClose);
         for (int i = 0; i < shortcuts.size(); i++) { Button b = shortcuts.get(i); b.x = 8 + i * 67; b.y = 26; b.w = 65; b.h = 14; }
@@ -98,7 +98,7 @@ public final class PipBoyScreen extends Screen {
         searchList.onActivate = this::activateSearch;
         searchSource.refilter("");
 
-        if (cfg.reopenLastTab) tabs.active = Math.max(0, Math.min(TAB_NAMES.length - 1, cfg.lastTab));
+        if (PipConfig.get().reopenLastTab) tabs.active = Math.max(0, Math.min(TAB_NAMES.length - 1, PipConfig.get().lastTab));
         onTabChanged();
         sample(System.currentTimeMillis());
     }
@@ -110,14 +110,14 @@ public final class PipBoyScreen extends Screen {
     }
 
     private void onTabChanged() {
-        cfg.lastTab = tabs.active;
+        PipConfig.get().lastTab = tabs.active;
         PipConfig.markDirty();
         pages[tabs.active].onShow();
         surface.markDirty();
     }
 
     // ------------------------------------------------------------------ helpers
-    private int scale() { return Layout.resolveScale(Layout.SCALE_MODES[cfg.scaleMode], width, height); }
+    private int scale() { return Layout.resolveScale(Layout.SCALE_MODES[PipConfig.get().scaleMode], width, height); }
     private int originX(int s) { return (width - Layout.VIRTUAL_W * s) / 2; }
     private int originY(int s) { return (height - Layout.VIRTUAL_H * s) / 2; }
     private int toVx(double px) { int s = scale(); return Math.floorDiv((int) Math.floor(px) - originX(s), s); }
@@ -133,7 +133,7 @@ public final class PipBoyScreen extends Screen {
         LocalPlayer p = minecraft == null ? null : minecraft.player;
         if (p != null) {
             hpText = "HP " + Math.round(p.getHealth()) + "/" + Math.round(p.getMaxHealth());
-            ownerText = "OWNER: " + p.getName().getString();
+            ownerText = PipConfig.get().showOwner ? "OWNER: " + p.getName().getString() : "PIP-BOY";
         }
         LocalTime t = LocalTime.now();
         clockText = String.format(Locale.ROOT, "%02d:%02d", t.getHour(), t.getMinute());
@@ -185,6 +185,9 @@ public final class PipBoyScreen extends Screen {
                 renderBoot(now);
             } else {
                 renderShell(vx, vy);
+                if (PipConfig.get().scanlinesEnabled && !PipConfig.get().reducedMotion && !PipConfig.get().performanceMode) {
+                    for (int sy = 2; sy < Layout.VIRTUAL_H; sy += 4) canvas.fill(0, sy, Layout.VIRTUAL_W, 1, 0x16000000);
+                }
             }
             if (closeStartMs >= 0) renderShutdown(now);
         } finally {
@@ -210,7 +213,7 @@ public final class PipBoyScreen extends Screen {
     private void renderShell(int vx, int vy) {
         Page page = pages[tabs.active];
         tabs.render(canvas, vx, vy);
-        if (cfg.shortcutRow) for (int i = 0; i < shortcuts.size(); i++) shortcuts.get(i).render(canvas, vx, vy);
+        if (PipConfig.get().shortcutRow) for (int i = 0; i < shortcuts.size(); i++) shortcuts.get(i).render(canvas, vx, vy);
         page.render(canvas, vx, vy);
 
         // bottom bar: owner left, hints, live info, LED icon
@@ -223,12 +226,12 @@ public final class PipBoyScreen extends Screen {
         canvas.text(String.format(Locale.ROOT, "CPU %.2fMS", surface.avgFrameMs()), 366, by, Theme.C1);
         canvas.icon(Icon.LED, Layout.VIRTUAL_W - 20, by, 0xFF3CD65A);
 
-        transition.render(canvas, Page.PX, Page.PY, Page.PW, Page.PH);
+        if (!PipConfig.get().reducedMotion && !PipConfig.get().performanceMode) transition.render(canvas, Page.PX, Page.PY, Page.PW, Page.PH);
 
         // tooltips
         Widget hovered = null;
         if (!searchOpen) {
-            if (cfg.shortcutRow) for (int i = 0; i < shortcuts.size(); i++) if (shortcuts.get(i).contains(vx, vy)) hovered = shortcuts.get(i);
+            if (PipConfig.get().shortcutRow) for (int i = 0; i < shortcuts.size(); i++) if (shortcuts.get(i).contains(vx, vy)) hovered = shortcuts.get(i);
             List<Widget> hv = page.hoverables();
             for (int i = 0; i < hv.size(); i++) if (hv.get(i).contains(vx, vy)) hovered = hv.get(i);
         }
@@ -272,7 +275,7 @@ public final class PipBoyScreen extends Screen {
             return true;
         }
         if (tabs.mouseClicked(mx, my, b)) return true;
-        if (cfg.shortcutRow) for (int i = 0; i < shortcuts.size(); i++) if (shortcuts.get(i).mouseClicked(mx, my, b)) return true;
+        if (PipConfig.get().shortcutRow) for (int i = 0; i < shortcuts.size(); i++) if (shortcuts.get(i).mouseClicked(mx, my, b)) return true;
         pages[tabs.active].mouseClicked(mx, my, b);
         return true;
     }
@@ -331,7 +334,7 @@ public final class PipBoyScreen extends Screen {
         if (key == InputConstants.KEY_Q) { tabs.select(tabs.active - 1); return true; }
         if (key == InputConstants.KEY_E) { tabs.select(tabs.active + 1); return true; }
         if (key == InputConstants.KEY_N) { tabs.select(TAB_DATA); return true; }
-        if (key >= InputConstants.KEY_1 && key <= InputConstants.KEY_8) { tabs.select(key - InputConstants.KEY_1); return true; }
+        if (key >= InputConstants.KEY_1 && key <= InputConstants.KEY_9) { tabs.select(key - InputConstants.KEY_1); return true; }
         page.keyPressed(key);
         return true;
     }
@@ -345,7 +348,7 @@ public final class PipBoyScreen extends Screen {
     @Override
     public boolean charTyped(CharacterEvent event) {
         if (searchOpen) return searchField.charTyped(event.codepoint());
-        return false;
+        return pages[tabs.active].charTyped(event.codepoint());
     }
 
     // ------------------------------------------------------------------ search data

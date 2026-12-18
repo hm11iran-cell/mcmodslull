@@ -20,7 +20,7 @@ import dev.pipboy.pixelated.widget.Widget;
 public final class ArcadePage extends Page {
     private enum State { MENU, INSTRUCTIONS, PLAYING }
 
-    private static final int CARD_W = 148, CARD_H = 224, GAP = 8;
+    private static final int CARD_W = 108, CARD_H = 224, GAP = 6;
 
     private final ArcadeGame[] games = ArcadeGames.create();
     private final String[][] descLines;
@@ -53,8 +53,8 @@ public final class ArcadePage extends Page {
             final int idx = i;
             int cx = cardX0 + i * (CARD_W + GAP);
             descLines[i] = measure.wrap(games[i].description, CARD_W - 16, 5);
-            playBtn[i] = new Button(cx + 8, y + 16 + CARD_H - 24, 64, 16, "PLAY", () -> startGame(idx)).icon(Icon.PLAY);
-            howBtn[i] = new Button(cx + 76, y + 16 + CARD_H - 24, 64, 16, "HOW TO", () -> showInstructions(idx));
+            playBtn[i] = new Button(cx + 5, y + 16 + CARD_H - 24, 47, 16, "PLAY", () -> startGame(idx)).icon(Icon.PLAY);
+            howBtn[i] = new Button(cx + 56, y + 16 + CARD_H - 24, 47, 16, "HOW", () -> showInstructions(idx));
             menuWidgets.add(playBtn[i]);
             menuWidgets.add(howBtn[i]);
         }
@@ -132,22 +132,20 @@ public final class ArcadePage extends Page {
             boolean sel = i == selected;
             PixelFrame.panel(c, cx, cy, CARD_W, CARD_H, sel);
             if (sel) PixelFrame.selectionBrackets(c, cx + 2, cy + 2, CARD_W - 4, CARD_H - 4, Theme.HI);
-            c.icon2x(g.icon, cx + 8, cy + 6, Theme.HI);
-            c.text(g.name, cx + 28, cy + 10, sel ? Theme.HI : Theme.C3);
-            // animated preview (stepped at 8 fps inside each game)
-            PixelFrame.slice9(c, cx + 8, cy + 26, CARD_W - 16, 66, Theme.BG, Theme.C1);
-            g.preview(c, cx + 10, cy + 28, CARD_W - 20, 62, ms);
-            for (int l = 0; l < descLines[i].length; l++) c.text(descLines[i][l], cx + 8, cy + 98 + l * 9, Theme.C2);
-            int ty = cy + 146;
-            c.text("DIFFICULTY", cx + 8, ty, Theme.C2);
-            for (int d = 0; d < 3; d++) c.fill(cx + 76 + d * 10, ty + 1, 8, 6, d < g.difficulty ? Theme.C3 : Theme.C0);
-            c.text("BEST", cx + 8, ty + 11, Theme.C2);
-            c.text(bestText[i], cx + 76, ty + 11, Theme.HI);
-            c.text("PLAYTIME", cx + 8, ty + 22, Theme.C2);
-            c.text(timeText[i], cx + 76, ty + 22, Theme.HI);
+            c.icon(g.icon, cx + 6, cy + 8, Theme.HI);
+            String cardName = g.name.length() > 12 ? g.name.substring(0, 12) : g.name;
+            c.text(cardName, cx + 17, cy + 9, sel ? Theme.HI : Theme.C3);
+            PixelFrame.slice9(c, cx + 6, cy + 25, CARD_W - 12, 50, Theme.BG, Theme.C1);
+            g.preview(c, cx + 8, cy + 27, CARD_W - 16, 46, ms);
+            for (int l = 0; l < descLines[i].length; l++) c.text(descLines[i][l], cx + 6, cy + 82 + l * 9, Theme.C2);
+            int ty = cy + 132;
+            c.text("DIFF", cx + 6, ty, Theme.C2);
+            for (int d = 0; d < 3; d++) c.fill(cx + 40 + d * 9, ty + 1, 7, 6, d < g.difficulty ? Theme.C3 : Theme.C0);
+            c.text("BEST " + bestText[i], cx + 6, ty + 12, Theme.HI);
+            c.text("TIME " + timeText[i], cx + 6, ty + 24, Theme.C2);
         }
         for (int i = 0; i < menuWidgets.size(); i++) menuWidgets.get(i).render(c, mx, my);
-        c.text("LEFT/RIGHT SELECT   ENTER PLAY   I HOW TO PLAY", x + 4, y + PH - 10, Theme.C1);
+        c.text("LEFT/RIGHT SELECT  ENTER PLAY  I HOW TO PLAY  D DAILY / G GAUNTLET", x + 4, y + PH - 10, Theme.C1);
     }
 
     private void renderInstructions(Canvas c, int mx, int my) {
@@ -171,10 +169,12 @@ public final class ArcadePage extends Page {
             long stepNs = g.stepMs() * 1_000_000L;
             int guard = 0;
             while (acc >= stepNs && guard++ < 6 && !g.isOver()) { g.step(); acc -= stepNs; stepNs = g.stepMs() * 1_000_000L; }
-            if (g.sfxBlip) { g.sfxBlip = false; UiSounds.blip(); }
-            if (g.sfxBlip2) { g.sfxBlip2 = false; UiSounds.blip2(); }
-            if (g.sfxOver) { g.sfxOver = false; UiSounds.gameOver(); commit(); }
         }
+        // Some games finish from a key event rather than a fixed simulation step.
+        // Consume sound and persistence signals even when the game is already over.
+        if (g.sfxBlip) { g.sfxBlip = false; UiSounds.blip(); }
+        if (g.sfxBlip2) { g.sfxBlip2 = false; UiSounds.blip2(); }
+        if (g.sfxOver) { g.sfxOver = false; UiSounds.gameOver(); commit(); }
         int fx = x + 10, fy = y + 14;
         c.text("[ " + g.name + " ]", fx, y + 2, Theme.C3);
         g.render(c, fx, fy, System.currentTimeMillis());
@@ -186,7 +186,7 @@ public final class ArcadePage extends Page {
         c.text("BEST  " + (best == null ? "---" : best.toString()), rx + 8, fy + 48, Theme.C3);
         long s = Math.round(sessionSeconds);
         c.text(String.format("TIME  %02d:%02d", s / 60, s % 60), rx + 8, fy + 62, Theme.C3);
-        if (g.lives() > 1 || g.id.equals("breaker")) {
+        if (g.lives() > 1 || g.id.equals("block_breakers")) {
             c.text("LIVES", rx + 8, fy + 78, Theme.C2);
             for (int i = 0; i < g.lives(); i++) c.icon(Icon.HEART, rx + 8 + i * 10, fy + 90, Theme.WARN);
         }

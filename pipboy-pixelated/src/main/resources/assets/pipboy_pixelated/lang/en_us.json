@@ -1,6 +1,7 @@
 {
   "key.categories.pipboy_pixelated": "Pip-Boy Pixelated",
   "key.pipboy_pixelated.open": "Open Pip-Boy",
+  "key.pipboy_pixelated.peek": "Peek at Pip-Boy (hold)",
   "pipboy.title": "PIP-BOY PIXELATED",
   "pipboy.pip": "PIP = Person Information Processor",
   "pipboy.showcase.title": "STAGE 0 - WIDGET SHOWCASE",

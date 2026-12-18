@@ -13,10 +13,10 @@ import net.minecraft.client.Minecraft;
 import java.util.ArrayList;
 import java.util.List;
 
-/** SETTINGS tab. APPEARANCE, AUDIO and ABOUT are live in Stage 1; the other categories are listed and arrive with their stages. */
+/** SETTINGS tab. Live options are persisted in config; unavailable device-model systems are identified honestly. */
 public final class SettingsPage extends Page {
     private static final String[] CATS = {"APPEARANCE", "DEVICE", "PEEK & INVENTORY", "EFFECTS", "AUDIO", "PERFORMANCE", "CONTROLS", "ABOUT"};
-    private static final String[] CAT_STAGE = {"", "STAGE 4-5", "STAGES 12-13", "STAGE 6", "", "STAGE 16", "STAGE 15", ""};
+    private static final String[] CAT_STAGE = {"", "DEVICE MODEL NOT INCLUDED", "INVENTORY PANEL NOT INCLUDED", "", "", "", "USE MINECRAFT CONTROLS TO REBIND", ""};
 
     private final Button[] catButtons = new Button[CATS.length];
     private final List<List<Widget>> groups = new ArrayList<>();
@@ -52,6 +52,41 @@ public final class SettingsPage extends Page {
         ap.add(new Toggle(cx + 4, y + 162, 200, "SHORTCUT ROW", cfg.shortcutRow, v -> { cfg.shortcutRow = v; PipConfig.markDirty(); }));
         ap.add(new Toggle(cx + 4, y + 178, 200, "REOPEN LAST TAB", cfg.reopenLastTab, v -> { cfg.reopenLastTab = v; PipConfig.markDirty(); }));
         ap.add(new Button(cx + 4, y + 202, 200, 16, "WIDGET SHOWCASE", () -> Minecraft.getInstance().setScreenAndShow(new ShowcaseScreen())));
+
+        // ---- DEVICE ----
+        List<Widget> device = groups.get(1);
+        device.add(new Toggle(cx + 4, y + 32, 240, "DANGER LED SCANNING", cfg.dangerLedEnabled, v -> {
+            cfg.dangerLedEnabled = v; PipConfig.markDirty();
+        }));
+        device.add(new Toggle(cx + 4, y + 52, 240, "SHOW OWNER NAME", cfg.showOwner, v -> {
+            cfg.showOwner = v; PipConfig.markDirty();
+        }));
+
+        // ---- PEEK ----
+        List<Widget> peek = groups.get(2);
+        peek.add(new Toggle(cx + 4, y + 32, 240, "HOLD-TO-PEEK (LEFT ALT)", cfg.peekEnabled, v -> {
+            cfg.peekEnabled = v; PipConfig.markDirty();
+        }));
+        peek.add(new Toggle(cx + 4, y + 52, 240, "PEEK FROM LEFT SIDE", cfg.peekLeft, v -> {
+            cfg.peekLeft = v; PipConfig.markDirty();
+        }));
+        peek.add(new Label(cx + 4, y + 80, "Inventory mini panel is not implemented yet."));
+
+        // ---- EFFECTS ----
+        List<Widget> effects = groups.get(3);
+        effects.add(new Toggle(cx + 4, y + 32, 240, "CRT SCANLINES", cfg.scanlinesEnabled, v -> {
+            cfg.scanlinesEnabled = v; PipConfig.markDirty();
+        }));
+        effects.add(new Toggle(cx + 4, y + 52, 240, "REDUCED MOTION / EFFECTS", cfg.reducedMotion, v -> {
+            cfg.reducedMotion = v; PipConfig.markDirty();
+        }));
+
+        // ---- PERFORMANCE ----
+        List<Widget> perf = groups.get(5);
+        perf.add(new Toggle(cx + 4, y + 32, 240, "PERFORMANCE MODE", cfg.performanceMode, v -> {
+            cfg.performanceMode = v; PipConfig.markDirty();
+        }));
+        perf.add(new Label(cx + 4, y + 80, "Uses reduced visual effects in this build."));
 
         // ---- AUDIO ----
         List<Widget> au = groups.get(4);
@@ -95,9 +130,10 @@ public final class SettingsPage extends Page {
         if (cat == 0) c.text("THEME PRESET", cx + 8, y + 22, Theme.C2);
         if (cat == 7) {
             for (int i = 0; i < aboutLines.length; i++) c.text(aboutLines[i], cx + 8, y + 30 + i * 10, Theme.C3);
-            c.text("VERSION 0.2.0-stage1  MC 26.1.2", cx + 8, y + 30 + aboutLines.length * 10 + 8, Theme.C2);
+            c.text("VERSION 0.3.0-beta1  MC 26.1.2", cx + 8, y + 30 + aboutLines.length * 10 + 8, Theme.C2);
+            c.text("RADIO CURRENTLY OPENS TRACKS IN AN EXTERNAL PLAYER.", cx + 8, y + 30 + aboutLines.length * 10 + 20, Theme.C1);
         } else if (groups.get(cat).isEmpty()) {
-            c.text("THIS CATEGORY ARRIVES IN " + CAT_STAGE[cat], cx + 8, y + 40, Theme.C2);
+            c.text(CAT_STAGE[cat].isEmpty() ? "NO OPTIONS IN THIS CATEGORY YET" : CAT_STAGE[cat], cx + 8, y + 40, Theme.C2);
         }
         List<Widget> g = groups.get(cat);
         for (int i = 0; i < g.size(); i++) g.get(i).render(c, mx, my);

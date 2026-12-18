@@ -16,7 +16,7 @@ public final class BreakerGame extends ArcadeGame {
     private boolean stuck;
 
     public BreakerGame() {
-        super("breaker", "BLOCK BREAKER", "Bounce the ball off your paddle and smash every block on the board. Three lives per run.", 1, Icon.ITEMS,
+        super("block_breakers", "BLOCK BREAKERS", "Bounce the ball off your paddle and smash every block on the board. Three lives per run.", 1, Icon.ITEMS,
                 "LEFT/RIGHT or A/D move the paddle.", "SPACE or UP launches the ball.", "Hit blocks to score. Clear the board for the next level.", "Miss the ball and you lose a life.");
         reset();
     }
