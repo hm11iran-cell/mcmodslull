@@ -193,6 +193,7 @@ public final class PipBoyScreen extends Screen {
                 renderBoot(now);
             } else {
                 renderShell(vx, vy);
+                renderGlitchEffect(now);
                 if (PipConfig.get().scanlinesEnabled && !PipConfig.get().reducedMotion && !PipConfig.get().performanceMode) {
                     for (int sy = 2; sy < Layout.VIRTUAL_H; sy += 4) canvas.fill(0, sy, Layout.VIRTUAL_W, 1, 0x16000000);
                 }
@@ -250,6 +251,26 @@ public final class PipBoyScreen extends Screen {
 
         if (searchOpen) renderSearch(vx, vy);
         tooltip.render(canvas, vx, vy, Layout.VIRTUAL_W, Layout.VIRTUAL_H);
+    }
+
+    /**
+     * Optional analog signal instability. Uses a deterministic low-frequency pattern so it does not
+     * allocate random objects or introduce frame-to-frame simulation state.
+     */
+    private void renderGlitchEffect(long now) {
+        PipConfig cfg = PipConfig.get();
+        if (!cfg.glitchEffectEnabled || cfg.reducedMotion || cfg.performanceMode || booting || closeStartMs >= 0) return;
+        long phase = now % 4200L;
+        if (phase < 95L) {
+            canvas.fill(0, 0, Layout.VIRTUAL_W, Layout.VIRTUAL_H, 0x18000000);
+            int bandY = 54 + (int) ((now / 37L) % 238L);
+            canvas.fill(0, bandY, Layout.VIRTUAL_W, 2, 0x2638FF86);
+        } else if (phase >= 2100L && phase < 2140L) {
+            canvas.fill(0, 0, Layout.VIRTUAL_W, Layout.VIRTUAL_H, 0x10000000);
+            int bandY = 82 + (int) ((now / 29L) % 196L);
+            canvas.fill(0, bandY, Layout.VIRTUAL_W, 1, 0x3038FF86);
+            canvas.fill(18, bandY + 2, Layout.VIRTUAL_W - 36, 1, 0x1820C85B);
+        }
     }
 
     private void renderSearch(int vx, int vy) {
