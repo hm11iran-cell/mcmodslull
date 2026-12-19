@@ -57,6 +57,15 @@ public final class Canvas {
         g.pose().popMatrix();
     }
 
+    /** Draws a prebuilt (cached) Component, used by rich text runs. */
+    public void textComponent(net.minecraft.network.chat.Component comp, int x, int y, int argb) {
+        g.text(Minecraft.getInstance().font, comp, x, y, argb, false);
+    }
+
+    public int componentWidth(net.minecraft.network.chat.Component comp) {
+        return Minecraft.getInstance().font.width(comp);
+    }
+
     public int textWidth(String s) {
         return Minecraft.getInstance().font.width(TextCache.get(s));
     }

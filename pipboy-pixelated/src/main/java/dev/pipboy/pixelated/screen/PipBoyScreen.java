@@ -322,6 +322,8 @@ public final class PipBoyScreen extends Screen {
     @Override
     public boolean keyPressed(KeyEvent event) {
         int key = event.key();
+        dev.pipboy.pixelated.widget.Modifiers.ctrl = event.hasControlDown();
+        dev.pipboy.pixelated.widget.Modifiers.shift = event.hasShiftDown();
         if (skipBoot() || closeStartMs >= 0) { return true; }
         if (searchOpen) {
             if (key == InputConstants.KEY_ESCAPE) { closeSearch(); return true; }

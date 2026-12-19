@@ -32,6 +32,8 @@ public final class PipConfig {
     public int lastTab = 0;
     public boolean shortcutRow = true;
     public boolean bootAnimation = true;
+    /** Use the mod's original pixel font. Turn off to fall back to the vanilla font. */
+    public boolean pixelFont = true;
     public Map<String, Integer> arcadeBest = new HashMap<>();
     public Map<String, Long> arcadeSeconds = new HashMap<>();
     public List<NoteEntry> notes = new ArrayList<>();
@@ -56,6 +58,8 @@ public final class PipConfig {
     public static final class NoteEntry {
         public String title = "Untitled";
         public String body = "";
+        /** Span-based rich text JSON (see text/RichText). Empty means the plain body is used. */
+        public String bodyJson = "";
         public long updatedAt = System.currentTimeMillis();
         public boolean pinned;
     }

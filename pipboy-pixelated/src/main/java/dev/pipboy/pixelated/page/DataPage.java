@@ -4,7 +4,9 @@ import dev.pipboy.pixelated.config.PipConfig;
 import dev.pipboy.pixelated.gfx.Canvas;
 import dev.pipboy.pixelated.gfx.PixelFrame;
 import dev.pipboy.pixelated.theme.Theme;
+import dev.pipboy.pixelated.text.RichText;
 import dev.pipboy.pixelated.widget.Button;
+import dev.pipboy.pixelated.widget.RichTextField;
 import dev.pipboy.pixelated.widget.TextField;
 import dev.pipboy.pixelated.widget.Widget;
 
@@ -21,6 +23,8 @@ public final class DataPage extends Page {
     private final Button addButton = new Button(x + 304, y + 34, 58, 14, "ADD", this::addEntry);
     private final Button deleteButton = new Button(x + 368, y + 34, 78, 14, "DELETE", this::deleteEntry);
     private final Button actionButton = new Button(x + 368, y + 52, 78, 14, "PIN", this::togglePinOrDone);
+    private final RichTextField editor = new RichTextField(x + 300, y + 96, 140, 162);
+    private int editorNote = -1;
     private int tab, selected = -1, offset;
     private boolean inputFocused;
 
@@ -35,6 +39,7 @@ public final class DataPage extends Page {
 
     private void selectTab(int next) {
         tab = next; selected = -1; offset = 0; inputFocused = false; input.setFocused(false);
+        editorNote = -1; editor.setFocused(false);
         actionButton.label = tab == 0 ? "PIN" : tab == 1 ? "DONE" : "CLEAR";
     }
 
@@ -59,7 +64,7 @@ public final class DataPage extends Page {
             cfg().activityLog.add(0, stamp() + "  " + value);
             while (cfg().activityLog.size() > 200) cfg().activityLog.remove(cfg().activityLog.size() - 1);
         }
-        selected = 0; offset = 0; input.clear(); PipConfig.markDirty();
+        selected = 0; offset = 0; editorNote = -1; editor.setFocused(false); input.clear(); PipConfig.markDirty();
     }
 
     private String stamp() { return LocalDateTime.now().format(DateTimeFormatter.ofPattern("MM-dd HH:mm")); }
@@ -71,6 +76,7 @@ public final class DataPage extends Page {
         else if (tab == 1) cfg().tasks.remove(selected);
         else cfg().activityLog.remove(selected);
         selected = Math.min(selected, size() - 1);
+        editorNote = -1; editor.setFocused(false);
         PipConfig.markDirty();
     }
 
@@ -115,27 +121,45 @@ public final class DataPage extends Page {
         }
 
         PixelFrame.panel(c, x + 294, y + 74, 152, 190, true);
-        c.text("[ ENTRY DETAILS ]", x + 302, y + 82, Theme.HI);
-        if (selected >= 0 && selected < count) {
-            String[] lines;
-            if (tab == 0) {
-                PipConfig.NoteEntry e = cfg().notes.get(selected);
-                lines = new String[]{e.title, "UPDATED " + e.updatedAt, e.pinned ? "PINNED" : "NOT PINNED", "", "Notes are saved in", "config/pipboy_pixelated.json."};
-            } else if (tab == 1) {
-                PipConfig.TodoEntry e = cfg().tasks.get(selected);
-                lines = new String[]{e.text, "PRIORITY: " + e.priority, "STATUS: " + (e.done ? "DONE" : "ACTIVE"), "", "Click DONE to toggle", "the task state."};
-            } else lines = new String[]{cfg().activityLog.get(selected), "", "Log entries are", "kept locally."};
-            int yy = y + 100;
-            for (String line : lines) { c.text(line, x + 302, yy, Theme.C3); yy += 13; }
+        if (tab == 0 && selected >= 0 && selected < count) {
+            PipConfig.NoteEntry note = cfg().notes.get(selected);
+            if (editorNote != selected) {
+                editor.setDocument(RichText.fromJson(note.bodyJson, note.body));
+                editorNote = selected;
+            }
+            String head = note.title.length() > 22 ? note.title.substring(0, 21) + "~" : note.title;
+            c.text("[ " + head + " ]", x + 302, y + 82, Theme.HI);
+            editor.render(c, mx, my);
+            if (editor.consumeChanged()) {
+                note.bodyJson = editor.doc.toJson();
+                note.body = editor.doc.toString();
+                note.updatedAt = System.currentTimeMillis();
+                PipConfig.markDirty();
+            }
         } else {
-            c.text("Select an entry", x + 302, y + 112, Theme.C2);
-            c.text("from the list.", x + 302, y + 125, Theme.C2);
+            c.text("[ ENTRY DETAILS ]", x + 302, y + 82, Theme.HI);
+            if (selected >= 0 && selected < count) {
+                String[] lines;
+                if (tab == 1) {
+                    PipConfig.TodoEntry e = cfg().tasks.get(selected);
+                    lines = new String[]{e.text, "PRIORITY: " + e.priority, "STATUS: " + (e.done ? "DONE" : "ACTIVE"), "", "Click DONE to toggle", "the task state."};
+                } else lines = new String[]{cfg().activityLog.get(selected), "", "Log entries are", "kept locally."};
+                int yy = y + 100;
+                for (String line : lines) { c.text(line, x + 302, yy, Theme.C3); yy += 13; }
+            } else {
+                c.text("Select an entry", x + 302, y + 112, Theme.C2);
+                c.text("from the list.", x + 302, y + 125, Theme.C2);
+            }
         }
         c.text("CLICK ROW TO SELECT / TASK TOGGLE", x + 12, y + h - 18, Theme.C1);
     }
 
     @Override public boolean mouseClicked(int mx, int my, int b) {
         for (Button button : tabButtons) if (button.mouseClicked(mx, my, b)) return true;
+        if (tab == 0 && editorNote >= 0) {
+            if (editor.mouseClicked(mx, my, b)) { inputFocused = false; input.setFocused(false); return true; }
+            editor.setFocused(false);
+        }
         if (input.mouseClicked(mx, my, b)) { inputFocused = true; input.setFocused(true); return true; }
         inputFocused = false; input.setFocused(false);
         if (addButton.mouseClicked(mx, my, b) || deleteButton.mouseClicked(mx, my, b) || actionButton.mouseClicked(mx, my, b)) return true;
@@ -147,19 +171,24 @@ public final class DataPage extends Page {
         return false;
     }
 
+    @Override public boolean mouseDragged(int mx, int my, int b) { return tab == 0 && editorNote >= 0 && editor.mouseDragged(mx, my, b); }
+
     @Override public boolean mouseReleased(int mx, int my, int b) {
-        boolean result = false;
+        boolean result = tab == 0 && editorNote >= 0 && editor.mouseReleased(mx, my, b);
         for (Button button : tabButtons) result |= button.mouseReleased(mx, my, b);
         return addButton.mouseReleased(mx, my, b) | deleteButton.mouseReleased(mx, my, b) | actionButton.mouseReleased(mx, my, b) | result;
     }
 
     @Override public boolean mouseScrolled(int mx, int my, double amount) {
+        if (tab == 0 && editorNote >= 0 && editor.contains(mx, my) && editor.mouseScrolled(mx, my, amount)) return true;
         offset = Math.max(0, Math.min(Math.max(0, size() - 10), offset - (int) Math.signum(amount) * 2));
         return true;
     }
 
-    @Override public boolean capturesKeys() { return inputFocused; }
+    @Override public boolean capturesKeys() { return inputFocused || editor.isFocused(); }
+    @Override public boolean consumesEscape() { return inputFocused || editor.isFocused(); }
     @Override public boolean keyPressed(int key) {
+        if (editor.isFocused()) return editor.keyPressed(key);
         if (inputFocused) {
             if (key == 256 || key == 27) { inputFocused = false; input.setFocused(false); return true; }
             if (key == 257 || key == 335) { addEntry(); return true; }
@@ -171,7 +200,7 @@ public final class DataPage extends Page {
         return false;
     }
 
-    @Override public boolean charTyped(int cp) { return inputFocused && input.charTyped(cp); }
+    @Override public boolean charTyped(int cp) { return editor.isFocused() ? editor.charTyped(cp) : inputFocused && input.charTyped(cp); }
     @Override public List<Widget> hoverables() {
         List<Widget> all = new ArrayList<>();
         all.add(input); all.add(addButton); all.add(deleteButton); all.add(actionButton);
