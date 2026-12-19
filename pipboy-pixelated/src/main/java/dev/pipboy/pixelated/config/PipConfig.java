@@ -32,6 +32,7 @@ public final class PipConfig {
     public int lastTab = 0;
     public boolean shortcutRow = true;
     public boolean bootAnimation = true;
+    public boolean glitchEffectEnabled = false;
     public Map<String, Integer> arcadeBest = new HashMap<>();
     public Map<String, Long> arcadeSeconds = new HashMap<>();
     public List<NoteEntry> notes = new ArrayList<>();
