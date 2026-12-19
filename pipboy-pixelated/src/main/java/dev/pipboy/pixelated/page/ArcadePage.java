@@ -20,7 +20,7 @@ import dev.pipboy.pixelated.widget.Widget;
 public final class ArcadePage extends Page {
     private enum State { MENU, INSTRUCTIONS, PLAYING }
 
-    private static final int CARD_W = 108, CARD_H = 224, GAP = 6;
+    private static final int CARD_W = 146, CARD_H = 112, GAP = 6, CARD_COLUMNS = 3;
 
     private final ArcadeGame[] games = ArcadeGames.create();
     private final String[][] descLines;
@@ -43,7 +43,7 @@ public final class ArcadePage extends Page {
 
     public ArcadePage(Canvas measure) {
         int n = games.length;
-        cardX0 = x + (w - (n * CARD_W + (n - 1) * GAP)) / 2;
+        cardX0 = x + (w - (CARD_COLUMNS * CARD_W + (CARD_COLUMNS - 1) * GAP)) / 2;
         descLines = new String[n][];
         bestText = new String[n];
         timeText = new String[n];
@@ -51,10 +51,11 @@ public final class ArcadePage extends Page {
         howBtn = new Button[n];
         for (int i = 0; i < n; i++) {
             final int idx = i;
-            int cx = cardX0 + i * (CARD_W + GAP);
-            descLines[i] = measure.wrap(games[i].description, CARD_W - 16, 5);
-            playBtn[i] = new Button(cx + 5, y + 16 + CARD_H - 24, 47, 16, "PLAY", () -> startGame(idx)).icon(Icon.PLAY);
-            howBtn[i] = new Button(cx + 56, y + 16 + CARD_H - 24, 47, 16, "HOW", () -> showInstructions(idx));
+            int cx = cardX0 + (i % CARD_COLUMNS) * (CARD_W + GAP);
+            int cy = y + 18 + (i / CARD_COLUMNS) * (CARD_H + GAP);
+            descLines[i] = measure.wrap(games[i].description, CARD_W - 16, 2);
+            playBtn[i] = new Button(cx + 6, cy + 91, 64, 16, "PLAY", () -> startGame(idx)).icon(Icon.PLAY);
+            howBtn[i] = new Button(cx + 76, cy + 91, 64, 16, "HOW", () -> showInstructions(idx));
             menuWidgets.add(playBtn[i]);
             menuWidgets.add(howBtn[i]);
         }
@@ -128,24 +129,22 @@ public final class ArcadePage extends Page {
         long ms = System.currentTimeMillis();
         for (int i = 0; i < games.length; i++) {
             ArcadeGame g = games[i];
-            int cx = cardX0 + i * (CARD_W + GAP), cy = y + 16;
+            int cx = cardX0 + (i % CARD_COLUMNS) * (CARD_W + GAP);
+            int cy = y + 18 + (i / CARD_COLUMNS) * (CARD_H + GAP);
             boolean sel = i == selected;
             PixelFrame.panel(c, cx, cy, CARD_W, CARD_H, sel);
             if (sel) PixelFrame.selectionBrackets(c, cx + 2, cy + 2, CARD_W - 4, CARD_H - 4, Theme.HI);
-            c.icon(g.icon, cx + 6, cy + 8, Theme.HI);
-            String cardName = g.name.length() > 12 ? g.name.substring(0, 12) : g.name;
-            c.text(cardName, cx + 17, cy + 9, sel ? Theme.HI : Theme.C3);
-            PixelFrame.slice9(c, cx + 6, cy + 25, CARD_W - 12, 50, Theme.BG, Theme.C1);
-            g.preview(c, cx + 8, cy + 27, CARD_W - 16, 46, ms);
-            for (int l = 0; l < descLines[i].length; l++) c.text(descLines[i][l], cx + 6, cy + 82 + l * 9, Theme.C2);
-            int ty = cy + 132;
-            c.text("DIFF", cx + 6, ty, Theme.C2);
-            for (int d = 0; d < 3; d++) c.fill(cx + 40 + d * 9, ty + 1, 7, 6, d < g.difficulty ? Theme.C3 : Theme.C0);
-            c.text("BEST " + bestText[i], cx + 6, ty + 12, Theme.HI);
-            c.text("TIME " + timeText[i], cx + 6, ty + 24, Theme.C2);
+            c.icon(g.icon, cx + 6, cy + 7, Theme.HI);
+            String cardName = g.name.length() > 19 ? g.name.substring(0, 19) : g.name;
+            c.text(cardName, cx + 18, cy + 8, sel ? Theme.HI : Theme.C3);
+            PixelFrame.slice9(c, cx + 6, cy + 21, CARD_W - 12, 31, Theme.BG, Theme.C1);
+            g.preview(c, cx + 8, cy + 23, CARD_W - 16, 27, ms);
+            for (int l = 0; l < descLines[i].length; l++) c.text(descLines[i][l], cx + 6, cy + 55 + l * 9, Theme.C2);
+            c.text("BEST " + bestText[i], cx + 6, cy + 74, Theme.HI);
+            c.text("DIFF " + g.difficulty + "/3  TIME " + timeText[i], cx + 6, cy + 83, Theme.C2);
         }
         for (int i = 0; i < menuWidgets.size(); i++) menuWidgets.get(i).render(c, mx, my);
-        c.text("LEFT/RIGHT SELECT  ENTER PLAY  I HOW TO PLAY  D DAILY / G GAUNTLET", x + 4, y + PH - 10, Theme.C1);
+        c.text("ARROWS SELECT  ENTER PLAY  I INSTRUCTIONS  P PAUSE", x + 4, y + PH - 10, Theme.C1);
     }
 
     private void renderInstructions(Canvas c, int mx, int my) {
@@ -219,8 +218,9 @@ public final class ArcadePage extends Page {
     @Override public boolean mouseClicked(int mx, int my, int b) {
         if (state == State.MENU && b == 0) {
             for (int i = 0; i < games.length; i++) {
-                int cx = cardX0 + i * (CARD_W + GAP);
-                if (mx >= cx && mx < cx + CARD_W && my >= y + 16 && my < y + 16 + CARD_H) { selected = i; break; }
+                int cx = cardX0 + (i % CARD_COLUMNS) * (CARD_W + GAP);
+                int cy = y + 18 + (i / CARD_COLUMNS) * (CARD_H + GAP);
+                if (mx >= cx && mx < cx + CARD_W && my >= cy && my < cy + CARD_H) { selected = i; break; }
             }
         }
         java.util.List<Widget> ws = activeWidgets();
@@ -240,6 +240,8 @@ public final class ArcadePage extends Page {
             case MENU -> {
                 if (key == InputConstants.KEY_LEFT) { selected = (selected + games.length - 1) % games.length; UiSounds.click(); return true; }
                 if (key == InputConstants.KEY_RIGHT) { selected = (selected + 1) % games.length; UiSounds.click(); return true; }
+                if (key == InputConstants.KEY_UP) { selected = Math.max(0, selected - CARD_COLUMNS); UiSounds.click(); return true; }
+                if (key == InputConstants.KEY_DOWN) { selected = Math.min(games.length - 1, selected + CARD_COLUMNS); UiSounds.click(); return true; }
                 if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) { startGame(selected); return true; }
                 if (key == InputConstants.KEY_I) { showInstructions(selected); return true; }
             }
