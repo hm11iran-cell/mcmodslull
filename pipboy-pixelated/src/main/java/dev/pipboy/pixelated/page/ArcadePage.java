@@ -252,6 +252,7 @@ public final class ArcadePage extends Page {
                 if (key == InputConstants.KEY_ESCAPE || key == InputConstants.KEY_BACKSPACE) { quitToMenu(); return true; }
                 if (current.isOver()) {
                     if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER || key == InputConstants.KEY_R) startGame(selected);
+                    else if (key == InputConstants.KEY_P) current.onKey(key);
                     return true;
                 }
                 if (key == InputConstants.KEY_P) { paused = !paused; UiSounds.click(); return true; }
