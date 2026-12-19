@@ -37,8 +37,6 @@ public final class PipBoyScreen extends Screen {
     private static final int TAB_ITEMS = 1, TAB_ENCHANTS = 2, TAB_MAP = 3, TAB_DATA = 4, TAB_RADIO = 5, TAB_ARCADE = 6, TAB_GUIDE = 7, TAB_SETTINGS = 8;
     private static final int BOOT_MS = 1200, CLOSE_STEPS = 4, CLOSE_STEP_MS = 55;
 
-    private static boolean booted;   // boot animation plays once per game session
-
     private final Canvas canvas = new Canvas();
     private final ScreenSurface surface = new ScreenSurface();
     private final Tooltip tooltip = new Tooltip();
@@ -66,8 +64,7 @@ public final class PipBoyScreen extends Screen {
     public PipBoyScreen() {
         super(Component.literal("Pip-Boy Pixelated"));
         PipConfig.apply();
-        booting = PipConfig.get().bootAnimation && !booted;
-        booted = true;
+        booting = PipConfig.get().bootAnimation;
         if (booting) UiSounds.boot();
 
         tabs = new TabBar(8, 6, 464, TAB_NAMES, TAB_ICONS, i -> { transition.start(); onTabChanged(); });
