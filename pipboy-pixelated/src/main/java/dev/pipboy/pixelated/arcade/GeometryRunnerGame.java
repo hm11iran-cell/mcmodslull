@@ -16,7 +16,7 @@ public final class GeometryRunnerGame extends ArcadeGame {
 
     public GeometryRunnerGame() {
         super("geometry_runner", "GEOMETRY RUNNER", "A rhythm platform run: read the course, jump cleanly and reach the signal gate.", 2, Icon.PLAY,
-                "SPACE or UP jumps. The runner moves automatically.", "Clear spikes, blocks and low overhead gates.", "Reach a checkpoint every 500 distance units.", "Practice mode restarts at your latest checkpoint.");
+                "SPACE or UP jumps. The runner moves automatically.", "Clear spikes, blocks and low overhead gates.", "Reach a checkpoint every 500 distance units.", "Press P after a crash to resume from your latest checkpoint in practice mode.");
         reset();
     }
 
@@ -32,8 +32,8 @@ public final class GeometryRunnerGame extends ArcadeGame {
         if ((key == InputConstants.KEY_SPACE || key == InputConstants.KEY_UP || key == InputConstants.KEY_W) && grounded && !over) {
             vy = -7.2; grounded = false; sfxBlip = true;
         }
-        if (key == InputConstants.KEY_R && over && practice) restartCheckpoint();
-        if (key == InputConstants.KEY_P && over) practice = !practice;
+        if (key == InputConstants.KEY_R && over) { practice = false; reset(); }
+        if (key == InputConstants.KEY_P && over) { practice = true; restartCheckpoint(); }
     }
 
     private void restartCheckpoint() {
