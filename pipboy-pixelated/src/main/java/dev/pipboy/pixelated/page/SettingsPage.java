@@ -48,7 +48,7 @@ public final class SettingsPage extends Page {
         scaleButton.tooltip = "Integer scales only: Auto, 1x, 2x, 3x";
         ap.add(scaleButton);
         ap.add(new Toggle(cx + 4, y + 130, 200, "LARGE TEXT", cfg.largeText, v -> { cfg.largeText = v; Theme.textScale = v ? 2 : 1; PipConfig.markDirty(); }));
-        ap.add(new Toggle(cx + 4, y + 146, 200, "BOOT ANIMATION", cfg.bootAnimation, v -> { cfg.bootAnimation = v; PipConfig.markDirty(); }));
+        ap.add(new Toggle(cx + 4, y + 146, 200, "PIP-BOY STARTUP ANIMATION", cfg.bootAnimation, v -> { cfg.bootAnimation = v; PipConfig.markDirty(); }));
         ap.add(new Toggle(cx + 4, y + 162, 200, "SHORTCUT ROW", cfg.shortcutRow, v -> { cfg.shortcutRow = v; PipConfig.markDirty(); }));
         ap.add(new Toggle(cx + 4, y + 178, 200, "REOPEN LAST TAB", cfg.reopenLastTab, v -> { cfg.reopenLastTab = v; PipConfig.markDirty(); }));
         ap.add(new Button(cx + 4, y + 202, 200, 16, "WIDGET SHOWCASE", () -> Minecraft.getInstance().setScreenAndShow(new ShowcaseScreen())));
@@ -60,18 +60,6 @@ public final class SettingsPage extends Page {
         }));
         device.add(new Toggle(cx + 4, y + 52, 240, "SHOW OWNER NAME", cfg.showOwner, v -> {
             cfg.showOwner = v; PipConfig.markDirty();
-        }));
-        device.add(new Toggle(cx + 4, y + 72, 240, "SHOW DEVICE ON ARM", cfg.showDeviceOnArm, v -> {
-            cfg.showDeviceOnArm = v; PipConfig.markDirty();
-        }));
-        device.add(new Toggle(cx + 4, y + 92, 240, "FIRST-PERSON WRIST CHECK", cfg.showDeviceFirstPerson, v -> {
-            cfg.showDeviceFirstPerson = v; PipConfig.markDirty();
-        }));
-        device.add(new Toggle(cx + 4, y + 112, 240, "THIRD-PERSON ARM POSE", cfg.showDeviceThirdPerson, v -> {
-            cfg.showDeviceThirdPerson = v; PipConfig.markDirty();
-        }));
-        device.add(new Toggle(cx + 4, y + 132, 240, "WEAR ON LEFT ARM", cfg.deviceArmLeft, v -> {
-            cfg.deviceArmLeft = v; PipConfig.markDirty();
         }));
         device.add(new Toggle(cx + 4, y + 72, 240, "SHOW DEVICE ON ARM", cfg.showDeviceOnArm, v -> {
             cfg.showDeviceOnArm = v; PipConfig.markDirty();
