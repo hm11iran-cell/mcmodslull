@@ -101,7 +101,11 @@ public final class SettingsPage extends Page {
         effects.add(new Toggle(cx + 4, y + 32, 240, "CRT SCANLINES", cfg.scanlinesEnabled, v -> {
             cfg.scanlinesEnabled = v; PipConfig.markDirty();
         }));
-        effects.add(new Toggle(cx + 4, y + 52, 240, "REDUCED MOTION / EFFECTS", cfg.reducedMotion, v -> {
+        effects.add(new Toggle(cx + 4, y + 52, 240, "SCREEN GLITCH / FLICKER", cfg.glitchEffectEnabled, v -> {
+            cfg.glitchEffectEnabled = v; PipConfig.markDirty();
+        }));
+        effects.add(new Label(cx + 4, y + 74, "Subtle signal noise and brief display flicker."));
+        effects.add(new Toggle(cx + 4, y + 96, 240, "REDUCED MOTION / EFFECTS", cfg.reducedMotion, v -> {
             cfg.reducedMotion = v; PipConfig.markDirty();
         }));
 
