@@ -3,7 +3,7 @@ name: Build Pip-Boy Pixelated
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, stage16b-build ]
     paths:
       - 'pipboy-pixelated/**'
       - '.github/workflows/pipboy-pixelated.yml'
