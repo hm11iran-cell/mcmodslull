@@ -10,6 +10,9 @@ dependencies {
     // 26.x is unobfuscated: plain implementation, no mod* configurations, no remapping.
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    // Pure-Java MP3 decoder (LGPL 2.1+), nested unmodified as a jar-in-jar so users can swap it. See CREDITS.md.
+    implementation "javazoom:jlayer:1.0.1"
+    include "javazoom:jlayer:1.0.1"
 }
 
 processResources {

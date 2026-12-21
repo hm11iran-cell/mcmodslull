@@ -9,6 +9,8 @@ public abstract class Page extends Widget {
     protected Page() { super(PX, PY, PW, PH); }
 
     public void onShow() {}
+    /** Called after a jump from another tab; arg may be empty. */
+    public void onNav(String arg) {}
     /** Widgets that may show tooltips. */
     public java.util.List<Widget> hoverables() { return java.util.List.of(); }
     /** True while the page needs Esc / letters for itself (a running game). */

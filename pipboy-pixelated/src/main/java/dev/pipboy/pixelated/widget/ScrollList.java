@@ -96,7 +96,10 @@ public final class ScrollList extends Widget {
     @Override public boolean mouseReleased(int mx, int my, int b) { boolean was = draggingThumb; draggingThumb = false; return was; }
 
     @Override public boolean mouseScrolled(int mx, int my, double amount) {
-        offset -= (int) Math.signum(amount) * 3; clampOffset(); return true;
+        int before = offset;
+        offset -= (int) Math.signum(amount) * 3; clampOffset();
+        if (offset != before) dev.pipboy.pixelated.gfx.UiSounds.scrollTick();
+        return true;
     }
 
     @Override public boolean keyPressed(int key) {

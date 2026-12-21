@@ -105,7 +105,7 @@ public final class ShowcaseScreen extends Screen {
         Theme.Preset[] presets = Theme.Preset.values();
         for (int i = 0; i < presets.length; i++) {
             final Theme.Preset p = presets[i];
-            Button pb = d.add(new Button(14, 204 + i * 15, 138, 13, p.label, () -> applyPreset(p)));
+            Button pb = d.add(new Button(14, 204 + i * 12, 138, 11, p.label, () -> applyPreset(p)));
             presetButtons[i] = pb;
         }
         scaleButton = d.add(new Button(14, 268, 138, 13, "", () -> {

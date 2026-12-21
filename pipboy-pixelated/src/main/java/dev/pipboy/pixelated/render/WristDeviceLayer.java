@@ -19,8 +19,6 @@ import net.minecraft.world.entity.HumanoidArm;
 public final class WristDeviceLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(
             "pipboy_pixelated", "textures/entity/wrist_device.png");
-    private static final RenderType RENDER_TYPE = RenderTypes.entityCutout(TEXTURE);
-    private static final ModelPart DEVICE = WristDeviceModel.baked();
 
     @SuppressWarnings("unchecked")
     public WristDeviceLayer(AvatarRenderer<?> parent) {
@@ -33,12 +31,20 @@ public final class WristDeviceLayer extends RenderLayer<AvatarRenderState, Playe
         PipConfig cfg = PipConfig.get();
         if (!cfg.showDeviceOnArm || !cfg.showDeviceThirdPerson || state.isInvisible) return;
 
+        // LOD: other players' devices vanish beyond the configured distance; the local player keeps theirs.
+        var me = net.minecraft.client.Minecraft.getInstance().player;
+        boolean self = me != null && state.id == me.getId();
+        double lod = cfg.deviceLodBlocks;
+        if (!self && state.distanceToCameraSq > lod * lod) return;
+
         HumanoidArm arm = cfg.deviceArmLeft ? HumanoidArm.LEFT : HumanoidArm.RIGHT;
         ModelPart armPart = getParentModel().getArm(arm);
 
+        RenderType renderType = RenderTypes.entityCutout(WristTexture.current());
+        ModelPart device = WristDeviceModel.baked(self ? WristDeviceModel.effective(cfg.modelVariant) : cfg.modelVariant);
         poseStack.pushPose();
         armPart.translateAndRotate(poseStack);
-        collector.order(0).submitModelPart(DEVICE, poseStack, RENDER_TYPE,
+        collector.order(0).submitModelPart(device, poseStack, renderType,
                 packedLight, OverlayTexture.NO_OVERLAY, null);
         poseStack.popPose();
     }

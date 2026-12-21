@@ -20,6 +20,8 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import dev.pipboy.pixelated.mc.ItemIndex;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -39,6 +41,8 @@ public final class PipBoyPixelatedClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         PipConfig.loadAsync();
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> ItemIndex.start());
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> { dev.pipboy.pixelated.peek.PeekHud.reset(); ItemIndex.release(); dev.pipboy.pixelated.audio.SoundManager.stopAll(); dev.pipboy.pixelated.radio.RadioPlayer.stop(); dev.pipboy.pixelated.radio.CoverCache.clear(); dev.pipboy.pixelated.page.MapPage.releaseTexture(); });
         openKey = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping("key.pipboy_pixelated.open", InputConstants.Type.KEYSYM, InputConstants.KEY_P, CATEGORY));
         peekKey = KeyMappingHelper.registerKeyMapping(
@@ -52,10 +56,13 @@ public final class PipBoyPixelatedClient implements ClientModInitializer {
                 Identifier.fromNamespaceAndPath(Theme.MOD_ID, "peek_preview"),
                 PipBoyPixelatedClient::renderPeekPreview);
 
+        registerVanillaHudHider();
+        registerInventoryPanel();
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (++statusTicks >= (PipConfig.get().performanceMode ? 20 : 10)) { statusTicks = 0; ClientStatus.update(mc); }
             if (mc.player == null) WristAnimation.reset();
             else WristAnimation.tick();
+            dev.pipboy.pixelated.radio.RadioPlayer.tick();
 
             while (openKey.consumeClick()) {
                 if (mc.screen == null && mc.player != null) {
@@ -73,57 +80,49 @@ public final class PipBoyPixelatedClient implements ClientModInitializer {
         });
     }
 
-    /** Hold-to-peek device preview. It never captures input and does no drawing work while hidden. */
+    /** Hold-to-peek device preview; the work lives in {@link dev.pipboy.pixelated.peek.PeekHud}. */
     private static void renderPeekPreview(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
-        long now = System.currentTimeMillis();
-        long elapsed = lastHudMs == 0 ? 0 : Math.min(50, Math.max(0, now - lastHudMs));
-        lastHudMs = now;
-
-        if (mc.player == null || mc.level == null) return;
+        if (mc.player == null || mc.level == null) { dev.pipboy.pixelated.peek.PeekHud.reset(); return; }
         int guiW = mc.getWindow().getGuiScaledWidth();
         int guiH = mc.getWindow().getGuiScaledHeight();
         if (mc.screen == null && PipConfig.get().showDeviceOnArm && PipConfig.get().showDeviceFirstPerson
                 && WristAnimation.isTransitioning()) {
             WristDeviceOverlay.render(graphics, guiW, guiH, WristAnimation.progress());
-            peekProgress = 0.0f;
+            dev.pipboy.pixelated.peek.PeekHud.state().reset();
             return;
         }
-        if (mc.screen != null) { peekProgress = 0.0f; return; }
-        boolean requested = PipConfig.get().peekEnabled && peekKey != null && peekKey.isDown();
-        float amount = Math.max(0.0f, Math.min(1.0f, elapsed / 200.0f));
-        peekProgress = requested ? Math.min(1.0f, peekProgress + amount) : Math.max(0.0f, peekProgress - amount);
-        if (peekProgress <= 0.001f || mc.player == null || mc.screen != null) return;
+        dev.pipboy.pixelated.peek.PeekHud.render(graphics, peekKey != null && peekKey.isDown());
+    }
 
-        float eased = peekProgress * peekProgress * (3.0f - 2.0f * peekProgress);
-        int panelW = 174, panelH = 78;
-        boolean left = PipConfig.get().peekLeft;
-        int x = left ? (int) (-panelW * (1.0f - eased) + 8) : guiW - 8 - (int) (panelW * eased);
-        int y = guiH - panelH - 18;
+    /** Wraps every vanilla HUD element so it is skipped while the peek asks for the F1 state (our own element is not wrapped). */
+    private static void registerVanillaHudHider() {
+        try {
+            for (java.lang.reflect.Field f : VanillaHudElements.class.getDeclaredFields()) {
+                if (f.getType() != Identifier.class || !java.lang.reflect.Modifier.isStatic(f.getModifiers())) continue;
+                f.setAccessible(true);
+                Identifier id = (Identifier) f.get(null);
+                HudElementRegistry.replaceElement(id, prev -> (g, dt) -> { if (!dev.pipboy.pixelated.peek.PeekHud.hidingVanilla()) prev.render(g, dt); });
+            }
+        } catch (Throwable t) {
+            System.err.println("[pipboy_pixelated] F1-style HUD hiding unavailable: " + t);
+        }
+    }
 
-        graphics.fill(x, y, x + panelW, y + panelH, 0xE808140D);
-        graphics.fill(x, y, x + panelW, y + 2, Theme.C2);
-        graphics.fill(x, y + panelH - 2, x + panelW, y + panelH, Theme.C1);
-        graphics.fill(x, y, x + 2, y + panelH, Theme.C1);
-        graphics.fill(x + panelW - 2, y, x + panelW, y + panelH, Theme.C1);
-
-        graphics.fill(x + 8, y + 9, x + 28, y + 29, Theme.C0);
-        graphics.fill(x + 12, y + 13, x + 24, y + 25, Theme.HI);
-        graphics.fill(x + 15, y + 16, x + 18, y + 19, Theme.BG);
-        graphics.fill(x + 21, y + 16, x + 24, y + 19, Theme.BG);
-
-        var player = mc.player;
-        String owner = player.getName().getString();
-        if (owner.length() > 19) owner = owner.substring(0, 16) + "...";
-        graphics.text(mc.font, TextCache.get("PIP-BOY // " + owner), x + 36, y + 9, Theme.HI, false);
-        graphics.text(mc.font, TextCache.get("HP " + Math.round(player.getHealth()) + "/" + Math.round(player.getMaxHealth())
-                + "   FOOD " + player.getFoodData().getFoodLevel()), x + 36, y + 23, Theme.C3, false);
-        graphics.text(mc.font, TextCache.get("XYZ " + (int) player.getX() + "  " + (int) player.getY() + "  " + (int) player.getZ()),
-                x + 8, y + 43, Theme.C3, false);
-        int danger = ClientStatus.dangerLevel();
-        int led = danger >= 2 ? Theme.WARN : danger == 1 ? Theme.AMBER_CAUTION : Theme.C3;
-        graphics.fill(x + 8, y + 59, x + 14, y + 65, led);
-        graphics.text(mc.font, TextCache.get(danger >= 2 ? "DANGER: HIGH" : danger == 1 ? "DANGER: CAUTION" : "SYSTEM: NORMAL"),
-                x + 21, y + 58, led, false);
+    /** Attaches the compact device panel to the survival and creative inventory screens only. */
+    private static void registerInventoryPanel() {
+        try {
+            net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
+                if (!(screen instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen
+                        || screen instanceof net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen)) return;
+                dev.pipboy.pixelated.mini.MiniPanel.attach(screen);
+                net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.afterRender(screen).register((s, g, mx, my, dt) -> dev.pipboy.pixelated.mini.MiniPanel.render(g, mx, my));
+                net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents.allowMouseClick(screen).register((s, event) -> !dev.pipboy.pixelated.mini.MiniPanel.click(event.x(), event.y(), event.button()));
+                net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents.allowMouseScroll(screen).register((s, mx, my, hs, vs) -> !dev.pipboy.pixelated.mini.MiniPanel.scroll(mx, my, vs));
+                net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.remove(screen).register(s -> dev.pipboy.pixelated.mini.MiniPanel.detach());
+            });
+        } catch (Throwable t) {
+            System.err.println("[pipboy_pixelated] inventory panel unavailable: " + t);
+        }
     }
 }

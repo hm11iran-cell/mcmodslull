@@ -1,43 +1,43 @@
 package dev.pipboy.pixelated.gfx;
 
-import dev.pipboy.pixelated.theme.Theme;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.SoundEvent;
+import dev.pipboy.pixelated.audio.SoundManager;
+import dev.pipboy.pixelated.audio.Snd;
 
 /**
- * UI sounds. All of them are original, synthesized by tools/gen_sounds.py (CC0), declared in sounds.json
- * and overridable by resource packs. Nothing is sampled from any game.
+ * Thin facade over {@link SoundManager} so widgets keep calling one-liners. All sounds are original, synthesized by
+ * tools/gen_sounds.py (CC0), declared in sounds.json and overridable by resource packs.
  */
 public final class UiSounds {
     private UiSounds() {}
 
-    /** 0..1 master volume for UI sounds (low default). */
-    public static float volume = 0.7f;
-
-    private static SoundEvent ev(String path) { return SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Theme.MOD_ID, path)); }
-
-    private static final SoundEvent CLICK = ev("ui.click");
-    private static final SoundEvent TAB = ev("ui.tab");
-    private static final SoundEvent LEVER = ev("ui.lever");
-    private static final SoundEvent BOOT = ev("ui.boot");
-    private static final SoundEvent ERROR = ev("ui.error");
-    private static final SoundEvent BLIP = ev("arcade.blip");
-    private static final SoundEvent BLIP2 = ev("arcade.blip2");
-    private static final SoundEvent OVER = ev("arcade.over");
-
-    private static void play(SoundEvent e, float pitch) {
-        if (volume <= 0f) return;
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(e, pitch, volume));
-    }
-
-    public static void click() { play(CLICK, 1.0f); }
-    public static void tab() { play(TAB, 1.0f); }
-    public static void lever() { play(LEVER, 1.0f); }
-    public static void boot() { play(BOOT, 1.0f); }
-    public static void error() { play(ERROR, 1.0f); }
-    public static void blip() { play(BLIP, 1.0f); }
-    public static void blip2() { play(BLIP2, 1.0f); }
-    public static void gameOver() { play(OVER, 1.0f); }
+    public static void click() { SoundManager.play(Snd.BUTTON_PRESS); }
+    /** Soft tick when the pointer enters a button; its own setting and volume, never plays while muted. */
+    public static void hover() { if (dev.pipboy.pixelated.config.PipConfig.get().hoverSounds) SoundManager.play(Snd.BUTTON_HOVER); }
+    public static void release() { SoundManager.play(Snd.BUTTON_RELEASE); }
+    public static void tab() { SoundManager.play(Snd.TAB_SWITCH); }
+    public static void lever() { SoundManager.play(Snd.TOGGLE_ON); }
+    public static void toggle(boolean on) { SoundManager.play(on ? Snd.TOGGLE_ON : Snd.TOGGLE_OFF); }
+    public static void boot() { SoundManager.playBoot(); }
+    public static void cutBoot() { SoundManager.cutBoot(); }
+    public static void error() { SoundManager.play(Snd.ERROR_BUZZ); }
+    public static void confirm() { SoundManager.play(Snd.CONFIRM); }
+    public static void cancel() { SoundManager.play(Snd.CANCEL); }
+    public static void scrollTick() { SoundManager.play(Snd.SCROLL_TICK); }
+    public static void selectTick() { SoundManager.play(Snd.SELECT_TICK); }
+    public static void type() { SoundManager.play(Snd.TEXT_TYPE); }
+    public static void backspace() { SoundManager.play(Snd.TEXT_DELETE); }
+    /** @param value 0..1, pitch follows the slider */
+    public static void sliderTick(float value) { SoundManager.play(Snd.SLIDER_TICK, 0.8f + 0.5f * value, 1f); }
+    /** @param hue 0..360, pitch maps to hue */
+    public static void colorTick(float hue) { SoundManager.play(Snd.COLOR_PICK_TICK, 0.7f + 0.8f * (hue / 360f), 1f); }
+    public static void toast() { SoundManager.play(Snd.TOAST_POP); }
+    public static void popupOpen() { SoundManager.play(Snd.POPUP_OPEN); }
+    public static void popupClose() { SoundManager.play(Snd.POPUP_CLOSE); }
+    public static void searchOpen() { SoundManager.play(Snd.SEARCH_OPEN); }
+    public static void copied() { SoundManager.play(Snd.COPY_SUCCESS); }
+    public static void shutdown() { SoundManager.play(Snd.SHUTDOWN); }
+    // arcade (mapped onto the shared games set)
+    public static void blip() { SoundManager.play(Snd.GAME_PICKUP); }
+    public static void blip2() { SoundManager.play(Snd.GAME_LEVEL_COMPLETE); }
+    public static void gameOver() { SoundManager.play(Snd.GAME_OVER); }
 }

@@ -21,7 +21,8 @@ public final class Theme {
         RETRO_GREEN("RETRO GREEN", 0xFF04100A, 0xFF0F3A1C, 0xFF1F7A35, 0xFF3FBF5C, 0xFF9DFFB0, 0xFFE6FFE9, Wear.WORN,  35, 20, 25),
         AMBER      ("AMBER TERMINAL", 0xFF140C02, 0xFF4A2E06, 0xFF9A6410, 0xFFE0951C, 0xFFFFD27A, 0xFFFFF1CF, Wear.RUSTY, 40, 25, 30),
         BLUE_VAULT ("BLUE VAULT", 0xFF030A18, 0xFF0E2A5A, 0xFF2A63B8, 0xFF4FA0F0, 0xFFA8D8FF, 0xFFE8F6FF, Wear.CLEAN, 30, 15, 20),
-        CLEAN_MIN  ("CLEAN MINIMAL", 0xFF101010, 0xFF3A3A3A, 0xFF7A7A7A, 0xFFBDBDBD, 0xFFF0F0F0, 0xFFFFFFFF, Wear.CLEAN, 10, 0, 5);
+        CLEAN_MIN  ("CLEAN MINIMAL", 0xFF101010, 0xFF3A3A3A, 0xFF7A7A7A, 0xFFBDBDBD, 0xFFF0F0F0, 0xFFFFFFFF, Wear.CLEAN, 10, 0, 5),
+        HIGH_CONTRAST("HIGH CONTRAST", 0xFF000000, 0xFF2A2A2A, 0xFFB0B0B0, 0xFFFFFFFF, 0xFFFFE000, 0xFFFFFFFF, Wear.CLEAN, 0, 0, 0);
 
         public final String label;
         public final int bg, c0, c1, c2, c3, hi;
@@ -50,6 +51,9 @@ public final class Theme {
         current = p;
         BG = p.bg; C0 = p.c0; C1 = p.c1; C2 = p.c2; C3 = p.c3; HI = p.hi;
     }
+
+    /** Custom ramp {bg, c0, c1, c2, c3, hi} (0xFFRRGGBB), used by the glow color picker. */
+    public static void setRamp(int[] r) { BG = r[0]; C0 = r[1]; C1 = r[2]; C2 = r[3]; C3 = r[4]; HI = r[5]; }
 
     public static Preset preset() { return current; }
 

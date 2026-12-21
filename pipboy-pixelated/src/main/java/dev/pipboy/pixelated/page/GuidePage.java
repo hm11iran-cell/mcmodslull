@@ -1,96 +1,206 @@
 package dev.pipboy.pixelated.page;
 
+import dev.pipboy.pixelated.config.PipConfig;
 import dev.pipboy.pixelated.gfx.Canvas;
 import dev.pipboy.pixelated.gfx.PixelFrame;
+import dev.pipboy.pixelated.guide.GuideArt;
+import dev.pipboy.pixelated.guide.GuideData;
+import dev.pipboy.pixelated.guide.GuideLive;
+import dev.pipboy.pixelated.screen.Nav;
 import dev.pipboy.pixelated.theme.Theme;
+import dev.pipboy.pixelated.widget.Button;
 import dev.pipboy.pixelated.widget.Widget;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Beginner guide and short mechanics reference. Statements are general and version-neutral where possible. */
+/** GUIDE: chapter list with read marks and search, paged reader, small pixel art, live-data blocks and jump links. */
 public final class GuidePage extends Page {
-    private static final Article[] ARTICLES = {
-        new Article("GETTING STARTED", "Gather nearby wood, make basic tools, and secure food before exploring far from your starting area.", "A crafting table expands the available crafting patterns. Keep a safe route back to shelter and mark important locations.", "Use the recipe book to discover recipes from materials you have collected. Some recipes are unlocked by obtaining particular items."),
-        new Article("FIRST NIGHT", "A sheltered, lit space is safer than remaining exposed after dark. A simple enclosed room is enough for a first base.", "Place light sources, close openings, and keep an exit available. Beds can set a respawn point when the surrounding conditions allow sleeping.", "Hostile mob spawning depends on game rules, difficulty, light and the mob's own conditions."),
-        new Article("TOOLS AND CRAFTING", "Tool materials affect speed, durability and which blocks can be harvested. Use the appropriate tool when a block requires one.", "Crafting recipes may use shaped or shapeless patterns. A stonecutter provides alternate recipes for many stone building blocks.", "Smithing uses templates for supported upgrades and cosmetic changes. Keep templates safe because some recipes consume them."),
-        new Article("FOOD AND FARMING", "Food restores hunger and can also affect natural health regeneration. Different foods have different saturation values.", "Crops need suitable farmland and light to grow. Growth is affected by random ticks and nearby crop layout.", "Animals can be bred with their preferred foods. Villagers, bees and fishing offer additional ways to obtain supplies."),
-        new Article("SHELTER AND DEFENSE", "Build barriers that prevent unwanted access, illuminate the interior, and leave room to retreat.", "Doors, gates, fences and trapdoors can control routes. Remember that some mobs interact with certain blocks differently.", "A shield can block many incoming attacks when used correctly. Armor and enchantments provide different layers of protection."),
-        new Article("MINING AND ORES", "Mining exposes you to falls, lava, hostile mobs and cave hazards. Carry light, food and enough tools for the trip.", "Ore generation depends on the world seed, biome and height range. Consult the current version's ore distribution before planning a long branch mine.", "Some blocks require a minimum tool tier to drop their resource. A tool that is too weak may destroy the block without yielding it."),
-        new Article("COMBAT AND MOBS", "Watch mob behavior and attack range. Back away from groups, use terrain for cover and avoid fighting near hazards.", "Different weapons have different attack patterns. Shields, bows, tridents, potions and environmental effects can change an encounter.", "Boss encounters are major progression challenges. Prepare supplies and a safe arena before starting one."),
-        new Article("ENCHANTING AND BREWING", "An enchanting table uses lapis lazuli and experience. Nearby bookshelves can improve the available enchantment choices.", "An anvil combines supported items and enchanted books but can increase the future work cost.", "A grindstone removes most non-curse enchantments and can return some experience. Brewing uses a brewing stand and the appropriate ingredients."),
-        new Article("THE NETHER", "The Nether is a hazardous dimension with lava, hostile mobs and navigation challenges.", "Build protected paths, mark portal locations, and use coordinates when linking routes between dimensions.", "Horizontal coordinate distances between the Overworld and Nether use a different scale. Confirm the conversion for the current version."),
-        new Article("THE END", "The End is a separate dimension reached through a stronghold portal. Prepare equipment, blocks, food and a safe return plan.", "The Ender Dragon encounter involves the arena, healing crystals and careful movement. Protect yourself from falls and the dragon's effects.", "After the main encounter, additional End structures and progression become available."),
-        new Article("REDSTONE BASICS", "Redstone components transmit or respond to signals. Dust carries power, while repeaters and comparators provide more specialized behavior.", "Pistons move blocks, observers detect block updates, hoppers transfer items, and rails move minecarts.", "Build and test one section at a time. Signal strength, direction and timing matter for more complex circuits."),
-        new Article("TIPS AND SHORTCUTS", "Use coordinates, named containers and organized storage to reduce wasted trips.", "Carry spare tools, food, blocks and light sources on longer journeys. Keep valuable resources in a secure location.", "Server rules, mods and datapacks may alter ordinary mechanics. Treat server-specific instructions as authoritative for that world.")
-    };
+    private static final int ROW = 12, TOC_W = 150;
 
-    private static final class Article {
-        final String title;
-        final String[] paragraphs;
-        Article(String title, String... paragraphs) { this.title = title; this.paragraphs = paragraphs; }
-    }
-
-    private int selected;
+    private GuideData data;
+    private List<Integer> shown = new ArrayList<>();
+    private int selected, pageIdx, tocOffset;
     private String search = "";
     private boolean searchOpen;
+    private final Button prev, next;
+    private final List<Widget> hover = new ArrayList<>();
+    /** Link hit boxes for the current frame: x, y, w, h. */
+    private final List<int[]> linkBox = new ArrayList<>();
+    private final List<GuideData.Link> linkRef = new ArrayList<>();
+    private int[] adv;
+    private long advAt;
 
-    @Override public void render(Canvas c, int mx, int my) {
-        PixelFrame.panel(c, x + 4, y + 3, 144, h - 8, true);
-        c.text("[ CHAPTERS ]", x + 12, y + 9, Theme.HI);
-        int shown = 0;
-        for (int i = 0; i < ARTICLES.length; i++) {
-            Article a = ARTICLES[i];
-            if (!search.isEmpty() && !a.title.toLowerCase(Locale.ROOT).contains(search.toLowerCase(Locale.ROOT))) continue;
-            int yy = y + 26 + shown * 19;
-            if (i == selected) c.fill(x + 9, yy - 2, 134, 17, Theme.C0);
-            String title = a.title.length() > 19 ? a.title.substring(0, 19) : a.title;
-            c.text((i == selected ? "> " : "  ") + title, x + 12, yy + 2, i == selected ? Theme.HI : Theme.C3);
-            shown++;
-        }
-        PixelFrame.panel(c, x + 156, y + 3, w - 164, h - 8, true);
-        Article a = ARTICLES[selected];
-        c.text("[ " + a.title + " ]", x + 168, y + 10, Theme.HI);
-        c.text("MINECRAFT MECHANICS // GENERAL GUIDE", x + 168, y + 24, Theme.C1);
-        int yy = y + 48;
-        for (String paragraph : a.paragraphs) {
-            for (String line : wrap(paragraph, 41)) { c.text(line, x + 168, yy, Theme.C3); yy += 12; }
-            yy += 10;
-        }
-        c.text("UP/DOWN CHAPTER   WHEEL PAGE   SEARCH: /", x + 168, y + h - 18, Theme.C1);
-        if (searchOpen) { c.fill(x + 170, y + 215, 260, 22, Theme.C0); c.text("SEARCH: " + search + Theme.CURSOR, x + 176, y + 222, Theme.HI); }
+    public GuidePage() {
+        prev = new Button(x + TOC_W + 12, y + h - 24, 40, 14, "<", () -> page(-1));
+        next = new Button(x + w - 52, y + h - 24, 40, 14, ">", () -> page(1));
+        hover.add(prev); hover.add(next);
     }
 
-    private String[] wrap(String input, int max) {
-        List<String> out = new ArrayList<>();
-        StringBuilder line = new StringBuilder();
-        for (String word : input.split(" ")) {
-            if (line.length() > 0 && line.length() + word.length() + 1 > max) { out.add(line.toString()); line.setLength(0); }
-            if (line.length() > 0) line.append(' ');
-            line.append(word);
+    private void ensure() {
+        if (data != null) return;
+        String lang = "en_us";
+        try { lang = net.minecraft.client.Minecraft.getInstance().options.languageCode; } catch (Throwable ignored) { /* default */ }
+        data = GuideData.load(lang);
+        refilter();
+    }
+
+    @Override public void onShow() {
+        ensure();
+        if (selected == 0 && pageIdx == 0) { int i = data.indexOf(PipConfig.get().guideLast); if (i >= 0) select(i); }
+    }
+
+    @Override public void onNav(String arg) {
+        ensure();
+        search = ""; searchOpen = false; refilter();
+        int i = data.indexOf(arg);
+        if (i >= 0) select(i);
+    }
+
+    private void refilter() {
+        shown = data.search(search);
+        if (!shown.contains(selected) && !shown.isEmpty()) select(shown.get(0));
+    }
+
+    private void select(int chapter) {
+        selected = Math.max(0, Math.min(data.chapters.size() - 1, chapter));
+        pageIdx = 0;
+        PipConfig.get().guideLast = data.chapters.get(selected).id;
+        int pos = shown.indexOf(selected);
+        int rows = Math.max(1, (h - 34) / ROW);
+        if (pos >= 0) { if (pos < tocOffset) tocOffset = pos; else if (pos >= tocOffset + rows) tocOffset = pos - rows + 1; }
+        adv = null;
+    }
+
+    private GuideData.Chapter chapter() { return data.chapters.get(selected); }
+
+    private void page(int d) {
+        GuideData.Chapter ch = chapter();
+        pageIdx = Math.max(0, Math.min(ch.pages.size() - 1, pageIdx + d));
+    }
+
+    private void markRead() {
+        GuideData.Chapter ch = chapter();
+        if (pageIdx == ch.pages.size() - 1 && !PipConfig.get().guideRead.contains(ch.id)) { PipConfig.get().guideRead.add(ch.id); PipConfig.markDirty(); }
+    }
+
+    @Override public void render(Canvas c, int mx, int my) {
+        ensure();
+        if (data.chapters.isEmpty()) { c.text("GUIDE FILES NOT FOUND", x + 20, y + 20, Theme.WARN); return; }
+        linkBox.clear(); linkRef.clear();
+        // ---- table of contents
+        PixelFrame.panel(c, x + 4, y + 3, TOC_W, h - 8, true);
+        c.text("[ CHAPTERS ]  " + PipConfig.get().guideRead.size() + "/" + data.chapters.size(), x + 12, y + 9, Theme.HI);
+        int rows = Math.max(1, (h - 34) / ROW);
+        for (int r = 0; r < rows && tocOffset + r < shown.size(); r++) {
+            int idx = shown.get(tocOffset + r);
+            GuideData.Chapter ch = data.chapters.get(idx);
+            int yy = y + 24 + r * ROW;
+            boolean sel = idx == selected;
+            if (sel) c.fill(x + 8, yy - 1, TOC_W - 8, ROW, Theme.C0);
+            boolean read = PipConfig.get().guideRead.contains(ch.id);
+            String t = ch.title.length() > 19 ? ch.title.substring(0, 19) : ch.title;
+            c.text((read ? "x " : "  ") + t, x + 12, yy + 1, sel ? Theme.HI : read ? Theme.C2 : Theme.C3);
         }
-        if (line.length() > 0) out.add(line.toString());
-        return out.toArray(new String[0]);
+        if (shown.isEmpty()) c.text("NO MATCHES", x + 14, y + 26, Theme.C2);
+        c.text(searchOpen ? "SEARCH: " + search + Theme.CURSOR : "/ = SEARCH", x + 12, y + h - 18, searchOpen ? Theme.HI : Theme.C1);
+
+        // ---- reader
+        int rx = x + TOC_W + 8, rw = w - TOC_W - 12;
+        PixelFrame.panel(c, rx, y + 3, rw, h - 8, true);
+        if (shown.isEmpty()) return;
+        GuideData.Chapter ch = chapter();
+        GuideData.Page pg = ch.pages.get(Math.min(pageIdx, ch.pages.size() - 1));
+        c.text("[ " + ch.title + " ]", rx + 10, y + 9, Theme.HI);
+        c.text("MINECRAFT " + GuideLive.version().toUpperCase(Locale.ROOT) + (ch.since != null && GuideLive.version().startsWith(ch.since) ? "   NEW IN THIS VERSION" : ""), rx + 10, y + 21, Theme.C1);
+        int tx = rx + 10, yy = y + 36;
+        int textW = rw - 20;
+        if (GuideArt.has(pg.art)) { GuideArt.draw(c, pg.art, rx + rw - 48, y + 34, 3, Theme.HI, Theme.C3, Theme.C1); textW -= 44; }
+        c.text(pg.h, tx, yy, Theme.HI); yy += 14;
+        for (String para : pg.p) for (String line : c.wrap(para, textW, 8)) { c.text(line, tx, yy, Theme.C3); yy += 11; }
+        yy += 4;
+        for (String b : pg.b) for (String line : c.wrap("- " + b, rw - 24, 3)) { c.text(line, tx + 2, yy, Theme.C2); yy += 11; }
+        if (pg.live != null) { yy += 6; liveBlock(c, pg.live, tx, yy); }
+        // links
+        int ly = y + h - 24 - Math.min(3, pg.links.size()) * 12 - 4;
+        for (GuideData.Link l : pg.links) {
+            if (linkRef.size() >= 3) break;
+            boolean hv = mx >= tx && mx < tx + rw - 24 && my >= ly - 1 && my < ly + 11;
+            c.text("> " + l.label, tx, ly, hv ? Theme.HI : Theme.C3);
+            linkBox.add(new int[]{tx, ly - 1, rw - 24, 12}); linkRef.add(l);
+            ly += 12;
+        }
+        c.text("PAGE " + (pageIdx + 1) + "/" + ch.pages.size(), rx + rw / 2 - 20, y + h - 20, Theme.C2);
+        prev.enabled = pageIdx > 0; next.enabled = pageIdx < ch.pages.size() - 1;
+        prev.render(c, mx, my); next.render(c, mx, my);
+        markRead();
+    }
+
+    private void liveBlock(Canvas c, String key, int tx, int yy) {
+        if (key.equals("advancements")) {
+            long now = System.currentTimeMillis();
+            if (adv == null || now - advAt > 2000) { adv = GuideLive.advancements(); advAt = now; }
+            for (int i = 0; i < GuideLive.MILESTONES.length; i++) {
+                String mark = adv[i] == 1 ? "[x] " : adv[i] == 0 ? "[ ] " : "[?] ";
+                int col = i % 2, row = i / 2;
+                c.text(mark + GuideLive.MILESTONES[i][1], tx + col * 140, yy + row * 11, adv[i] == 1 ? Theme.HI : adv[i] == 0 ? Theme.C3 : Theme.C1);
+            }
+            return;
+        }
+        c.text(GuideLive.line(key), tx, yy, Theme.HI);
     }
 
     @Override public boolean mouseClicked(int mx, int my, int b) {
-        if (b != 0) return false;
-        if (mx >= x + 8 && mx <= x + 146 && my >= y + 24 && my < y + 24 + ARTICLES.length * 19) {
-            int idx = (my - (y + 24)) / 19;
-            if (idx >= 0 && idx < ARTICLES.length) selected = idx;
-            return true;
+        if (b != 0 || data == null || data.chapters.isEmpty()) return false;
+        if (prev.mouseClicked(mx, my, b) || next.mouseClicked(mx, my, b)) return true;
+        for (int i = 0; i < linkBox.size(); i++) {
+            int[] r = linkBox.get(i);
+            if (mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3]) {
+                GuideData.Link l = linkRef.get(i);
+                if (l.tab.equals("guide")) { int ix = data.indexOf(l.id); if (ix >= 0) { search = ""; refilter(); select(ix); } }
+                else Nav.request(l.tab, l.id);
+                return true;
+            }
+        }
+        if (mx >= x + 8 && mx < x + TOC_W + 4 && my >= y + 23) {
+            int pos = tocOffset + (my - (y + 23)) / ROW;
+            if (pos >= 0 && pos < shown.size()) { select(shown.get(pos)); return true; }
         }
         return false;
     }
-    @Override public boolean mouseScrolled(int mx, int my, double amount) { selected = Math.max(0, Math.min(ARTICLES.length - 1, selected + (amount < 0 ? 1 : -1))); return true; }
-    @Override public boolean keyPressed(int key) {
-        if (key == 265 || key == 263) selected = Math.max(0, selected - 1);
-        else if (key == 264 || key == 262) selected = Math.min(ARTICLES.length - 1, selected + 1);
-        else if (key == 47) searchOpen = !searchOpen;
-        else if (key == 259 && searchOpen && !search.isEmpty()) search = search.substring(0, search.length() - 1);
+
+    @Override public boolean mouseScrolled(int mx, int my, double amount) {
+        if (data == null) return false;
+        if (mx < x + TOC_W + 6) { tocOffset = Math.max(0, Math.min(Math.max(0, shown.size() - 1), tocOffset + (amount < 0 ? 1 : -1))); return true; }
+        page(amount < 0 ? 1 : -1);
         return true;
     }
-    @Override public boolean charTyped(int cp) { if (searchOpen && cp >= 32 && cp < 127 && search.length() < 24) { search += (char) cp; return true; } return false; }
-    @Override public List<Widget> hoverables() { return List.of(); }
+
+    @Override public boolean keyPressed(int key) {
+        if (data == null) return false;
+        if (searchOpen) {
+            if (key == 256 || key == 257 || key == 335) { searchOpen = false; return true; }
+            if (key == 259 && !search.isEmpty()) { search = search.substring(0, search.length() - 1); refilter(); return true; }
+            return true;
+        }
+        int pos = shown.indexOf(selected);
+        if (key == 265 && pos > 0) select(shown.get(pos - 1));
+        else if (key == 264 && pos >= 0 && pos < shown.size() - 1) select(shown.get(pos + 1));
+        else if (key == 263 || key == 266) page(-1);
+        else if (key == 262 || key == 267) page(1);
+        else if (key == 47) searchOpen = true;
+        else return false;
+        return true;
+    }
+
+    @Override public boolean charTyped(int cp) {
+        if (!searchOpen || cp < 32 || cp >= 127 || search.length() >= 24) return searchOpen;
+        search += (char) cp; refilter();
+        return true;
+    }
+
+    @Override public boolean capturesKeys() { return searchOpen; }
+    @Override public boolean consumesEscape() { return searchOpen; }
+    @Override public List<Widget> hoverables() { return hover; }
 }

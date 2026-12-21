@@ -4,7 +4,10 @@
   "version": "${version}",
   "name": "Pip-Boy Pixelated",
   "description": "A client-side retro-terminal wrist computer in chunky pixel art. PIP = Person Information Processor. Inspired by the Pip-Boy from the Fallout series. Not affiliated with or endorsed by Bethesda Softworks, ZeniMax Media or Microsoft. Fallout and Pip-Boy are trademarks of their respective owners. This mod contains no Fallout assets.",
-  "authors": ["Pip-Boy Pixelated contributors"],
+  "authors": [
+    "lull",
+    "falajaude"
+  ],
   "license": "MIT",
   "environment": "client",
   "mixins": [
@@ -14,12 +17,17 @@
     }
   ],
   "entrypoints": {
-    "client": ["dev.pipboy.pixelated.PipBoyPixelatedClient"]
+    "client": [
+      "dev.pipboy.pixelated.PipBoyPixelatedClient"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.19.0",
     "minecraft": "${mc_range}",
     "java": ">=${java_version}",
     "fabric-api": "*"
+  },
+  "contributors": {
+    "Claude (Anthropic)": "AI assistant used to write the code and generate the original assets"
   }
 }

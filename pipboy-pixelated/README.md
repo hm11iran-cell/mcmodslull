@@ -61,3 +61,9 @@ All custom assets are placed in resource-pack-compatible paths under `assets/pip
 ## Wrist device (0.4.0-beta2)
 
 The device is an original low-poly Minecraft-style forearm computer built from cuboids and a custom 64x64 pixel texture. Press **P** to raise the wrist, look down toward its display, then open the full screen. Closing the UI lowers the arm again. The wrist pose is supported in first person (pixel-art close-up overlay) and third person (animated avatar arm with the 3D cuff). In **SETTINGS > DEVICE**, toggle the device, first-person check, third-person pose, and left/right arm placement. It is client-side: it does not need server installation.
+
+## Radio
+Put your own music in `<game dir>/pipboy_pixelated/music/` (`.ogg`, `.mp3`, `.wav`; each sub-folder becomes a station). Only add music you have the right to use. Covers: a same-name image, embedded art, then `cover.png`/`folder.jpg`. This mod does not include or download music or lyrics.
+
+## Lyrics
+Put a `.lrc` or `.txt` file with the same name as your song in the same folder (`song.mp3` and `song.lrc`), or in a `lyrics` sub-folder. Embedded lyrics are also read. This mod doesn't include or download lyrics.

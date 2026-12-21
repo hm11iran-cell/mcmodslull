@@ -57,7 +57,8 @@ public final class WristDeviceOverlay {
         g.fill(baseX + 23, top + 94, baseX + 55, top + 97, 0xFFB09A69);
 
         Minecraft mc = Minecraft.getInstance();
-        String owner = mc.player == null ? "PIP-BOY" : mc.player.getName().getString();
+        String owner = mc.player == null || !cfg.showOwner ? "PIP-BOY"
+                : (cfg.deviceLabel == null || cfg.deviceLabel.isBlank() ? mc.player.getName().getString() : cfg.deviceLabel);
         if (owner.length() > 14) owner = owner.substring(0, 11) + "...";
         g.text(mc.font, TextCache.get(owner), baseX + 22, top + 58, 0xFFB8FFC2, false);
         g.text(mc.font, TextCache.get("HP " + (mc.player == null ? "--" : Math.round(mc.player.getHealth()))),

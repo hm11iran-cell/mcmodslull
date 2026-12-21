@@ -1,65 +1,1269 @@
 {
-  "ui.click": {
+  "device_raise.1": {
     "sounds": [
       {
-        "name": "pipboy_pixelated:ui/click",
+        "name": "pipboy_pixelated:fx/device_raise_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.device_raise"
+  },
+  "device_lower.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/device_lower_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.device_lower"
+  },
+  "boot.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/boot_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.boot"
+  },
+  "shutdown.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/shutdown_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.shutdown"
+  },
+  "tab_switch.retro.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_retro_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.retro.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_retro_2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.retro.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_retro_3",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.amber.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_amber_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.amber.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_amber_2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.amber.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_amber_3",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.blue.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_blue_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.blue.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_blue_2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.blue.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_blue_3",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.minimal.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_minimal_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.minimal.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_minimal_2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.minimal.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_minimal_3",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.soft.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_soft_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.soft.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_soft_2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.soft.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_soft_3",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.crisp.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_crisp_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.crisp.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_crisp_2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "tab_switch.crisp.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/tab_switch_crisp_3",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.tab_switch"
+  },
+  "select_tick.retro.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/select_tick_retro_1",
         "stream": false
       }
     ]
   },
-  "ui.tab": {
+  "select_tick.retro.2": {
     "sounds": [
       {
-        "name": "pipboy_pixelated:ui/tab",
+        "name": "pipboy_pixelated:fx/select_tick_retro_2",
         "stream": false
       }
     ]
   },
-  "ui.lever": {
+  "select_tick.retro.3": {
     "sounds": [
       {
-        "name": "pipboy_pixelated:ui/lever",
+        "name": "pipboy_pixelated:fx/select_tick_retro_3",
         "stream": false
       }
     ]
   },
-  "ui.boot": {
+  "select_tick.amber.1": {
     "sounds": [
       {
-        "name": "pipboy_pixelated:ui/boot",
+        "name": "pipboy_pixelated:fx/select_tick_amber_1",
         "stream": false
       }
     ]
   },
-  "arcade.blip": {
+  "select_tick.amber.2": {
     "sounds": [
       {
-        "name": "pipboy_pixelated:ui/blip",
+        "name": "pipboy_pixelated:fx/select_tick_amber_2",
         "stream": false
       }
     ]
   },
-  "arcade.blip2": {
+  "select_tick.amber.3": {
     "sounds": [
       {
-        "name": "pipboy_pixelated:ui/blip2",
+        "name": "pipboy_pixelated:fx/select_tick_amber_3",
         "stream": false
       }
     ]
   },
-  "arcade.over": {
+  "select_tick.blue.1": {
     "sounds": [
       {
-        "name": "pipboy_pixelated:ui/over",
+        "name": "pipboy_pixelated:fx/select_tick_blue_1",
         "stream": false
       }
     ]
   },
-  "ui.error": {
+  "select_tick.blue.2": {
     "sounds": [
       {
-        "name": "pipboy_pixelated:ui/error",
+        "name": "pipboy_pixelated:fx/select_tick_blue_2",
         "stream": false
+      }
+    ]
+  },
+  "select_tick.blue.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/select_tick_blue_3",
+        "stream": false
+      }
+    ]
+  },
+  "select_tick.minimal.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/select_tick_minimal_1",
+        "stream": false
+      }
+    ]
+  },
+  "select_tick.minimal.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/select_tick_minimal_2",
+        "stream": false
+      }
+    ]
+  },
+  "select_tick.minimal.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/select_tick_minimal_3",
+        "stream": false
+      }
+    ]
+  },
+  "select_tick.soft.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/select_tick_soft_1",
+        "stream": false
+      }
+    ]
+  },
+  "select_tick.soft.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/select_tick_soft_2",
+        "stream": false
+      }
+    ]
+  },
+  "select_tick.soft.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/select_tick_soft_3",
+        "stream": false
+      }
+    ]
+  },
+  "select_tick.crisp.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/select_tick_crisp_1",
+        "stream": false
+      }
+    ]
+  },
+  "select_tick.crisp.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/select_tick_crisp_2",
+        "stream": false
+      }
+    ]
+  },
+  "select_tick.crisp.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/select_tick_crisp_3",
+        "stream": false
+      }
+    ]
+  },
+  "scroll_tick.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/scroll_tick_1",
+        "stream": false
+      }
+    ]
+  },
+  "scroll_tick.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/scroll_tick_2",
+        "stream": false
+      }
+    ]
+  },
+  "scroll_tick.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/scroll_tick_3",
+        "stream": false
+      }
+    ]
+  },
+  "scroll_tick.4": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/scroll_tick_4",
+        "stream": false
+      }
+    ]
+  },
+  "button_press.retro.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_retro_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.retro.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_retro_2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.retro.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_retro_3",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.amber.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_amber_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.amber.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_amber_2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.amber.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_amber_3",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.blue.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_blue_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.blue.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_blue_2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.blue.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_blue_3",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.minimal.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_minimal_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.minimal.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_minimal_2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.minimal.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_minimal_3",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.soft.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_soft_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.soft.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_soft_2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.soft.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_soft_3",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.crisp.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_crisp_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.crisp.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_crisp_2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_press.crisp.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_press_crisp_3",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.button_press"
+  },
+  "button_hover.retro.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_retro_1",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.retro.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_retro_2",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.retro.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_retro_3",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.amber.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_amber_1",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.amber.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_amber_2",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.amber.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_amber_3",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.blue.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_blue_1",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.blue.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_blue_2",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.blue.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_blue_3",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.minimal.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_minimal_1",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.minimal.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_minimal_2",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.minimal.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_minimal_3",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.soft.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_soft_1",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.soft.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_soft_2",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.soft.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_soft_3",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.crisp.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_crisp_1",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.crisp.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_crisp_2",
+        "stream": false
+      }
+    ]
+  },
+  "button_hover.crisp.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_hover_crisp_3",
+        "stream": false
+      }
+    ]
+  },
+  "button_release.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_release_1",
+        "stream": false
+      }
+    ]
+  },
+  "button_release.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_release_2",
+        "stream": false
+      }
+    ]
+  },
+  "button_release.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/button_release_3",
+        "stream": false
+      }
+    ]
+  },
+  "toggle_on.retro.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/toggle_on_retro_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.toggle_on"
+  },
+  "toggle_on.amber.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/toggle_on_amber_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.toggle_on"
+  },
+  "toggle_on.blue.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/toggle_on_blue_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.toggle_on"
+  },
+  "toggle_on.minimal.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/toggle_on_minimal_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.toggle_on"
+  },
+  "toggle_on.soft.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/toggle_on_soft_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.toggle_on"
+  },
+  "toggle_on.crisp.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/toggle_on_crisp_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.toggle_on"
+  },
+  "toggle_off.retro.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/toggle_off_retro_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.toggle_off"
+  },
+  "toggle_off.amber.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/toggle_off_amber_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.toggle_off"
+  },
+  "toggle_off.blue.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/toggle_off_blue_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.toggle_off"
+  },
+  "toggle_off.minimal.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/toggle_off_minimal_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.toggle_off"
+  },
+  "toggle_off.soft.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/toggle_off_soft_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.toggle_off"
+  },
+  "toggle_off.crisp.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/toggle_off_crisp_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.toggle_off"
+  },
+  "slider_tick.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/slider_tick_1",
+        "stream": false
+      }
+    ]
+  },
+  "slider_tick.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/slider_tick_2",
+        "stream": false
+      }
+    ]
+  },
+  "slider_tick.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/slider_tick_3",
+        "stream": false
+      }
+    ]
+  },
+  "text_type.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/text_type_1",
+        "stream": false
+      }
+    ]
+  },
+  "text_type.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/text_type_2",
+        "stream": false
+      }
+    ]
+  },
+  "text_type.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/text_type_3",
+        "stream": false
+      }
+    ]
+  },
+  "text_type.4": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/text_type_4",
+        "stream": false
+      }
+    ]
+  },
+  "text_delete.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/text_delete_1",
+        "stream": false
+      }
+    ]
+  },
+  "text_delete.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/text_delete_2",
+        "stream": false
+      }
+    ]
+  },
+  "confirm.retro.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/confirm_retro_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.confirm"
+  },
+  "confirm.amber.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/confirm_amber_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.confirm"
+  },
+  "confirm.blue.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/confirm_blue_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.confirm"
+  },
+  "confirm.minimal.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/confirm_minimal_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.confirm"
+  },
+  "confirm.soft.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/confirm_soft_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.confirm"
+  },
+  "confirm.crisp.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/confirm_crisp_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.confirm"
+  },
+  "cancel.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/cancel_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.cancel"
+  },
+  "error_buzz.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/error_buzz_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.error_buzz"
+  },
+  "toast_pop.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/toast_pop_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.toast_pop"
+  },
+  "popup_open.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/popup_open_1",
+        "stream": false
+      }
+    ]
+  },
+  "popup_close.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/popup_close_1",
+        "stream": false
+      }
+    ]
+  },
+  "search_open.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/search_open_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.search_open"
+  },
+  "search_result_move.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/search_result_move_1",
+        "stream": false
+      }
+    ]
+  },
+  "search_select.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/search_select_1",
+        "stream": false
+      }
+    ]
+  },
+  "color_pick_tick.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/color_pick_tick_1",
+        "stream": false
+      }
+    ]
+  },
+  "copy_success.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/copy_success_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.copy_success"
+  },
+  "station_change.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/station_change_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.station_change"
+  },
+  "track_change.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/track_change_1",
+        "stream": false
+      }
+    ]
+  },
+  "radio_play.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/radio_play_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.radio_play"
+  },
+  "radio_pause.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/radio_pause_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.radio_pause"
+  },
+  "volume_tick.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/volume_tick_1",
+        "stream": false
+      }
+    ]
+  },
+  "seek_tick.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/seek_tick_1",
+        "stream": false
+      }
+    ]
+  },
+  "led_yellow.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/led_yellow_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.led_yellow"
+  },
+  "led_red.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/led_red_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.led_red"
+  },
+  "led_green_restore.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/led_green_restore_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.led_green_restore"
+  },
+  "glitch_burst.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/glitch_burst_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.glitch_burst"
+  },
+  "glitch_burst.2": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/glitch_burst_2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.glitch_burst"
+  },
+  "glitch_burst.3": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/glitch_burst_3",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.glitch_burst"
+  },
+  "code_stream_loop.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/code_stream_loop_1",
+        "stream": false
+      }
+    ]
+  },
+  "system_compromised_alarm.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/system_compromised_alarm_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.system_compromised_alarm"
+  },
+  "reboot_button_press.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/reboot_button_press_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.reboot_button_press"
+  },
+  "reboot_smack.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/reboot_smack_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.reboot_smack"
+  },
+  "reboot_success.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/reboot_success_1",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.pipboy_pixelated.reboot_success"
+  },
+  "game_jump.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/game_jump_1",
+        "stream": false
+      }
+    ]
+  },
+  "game_land.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/game_land_1",
+        "stream": false
+      }
+    ]
+  },
+  "game_pickup.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/game_pickup_1",
+        "stream": false
+      }
+    ]
+  },
+  "game_hit.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/game_hit_1",
+        "stream": false
+      }
+    ]
+  },
+  "game_break.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/game_break_1",
+        "stream": false
+      }
+    ]
+  },
+  "game_powerup.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/game_powerup_1",
+        "stream": false
+      }
+    ]
+  },
+  "game_level_complete.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/game_level_complete_1",
+        "stream": false
+      }
+    ]
+  },
+  "game_over.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/game_over_1",
+        "stream": false
+      }
+    ]
+  },
+  "game_menu_move.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/game_menu_move_1",
+        "stream": false
+      }
+    ]
+  },
+  "game_menu_select.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/game_menu_select_1",
+        "stream": false
+      }
+    ]
+  },
+  "crt_hum_loop.1": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/crt_hum_loop_1",
+        "stream": false
+      }
+    ]
+  },
+  "radio.stream": {
+    "sounds": [
+      {
+        "name": "pipboy_pixelated:fx/radio_stream",
+        "stream": true
       }
     ]
   }

@@ -40,10 +40,23 @@ public final class ArcadePage extends Page {
     private long acc;
     private double sessionSeconds;
     private int cardX0;
+    private static final int PER = 4;
+    private int pageIdx;
+    private int slot(int i) { return i - pageIdx * PER; }
+    private boolean onPage(int i) { return i / PER == pageIdx; }
+    private int pages() { return (games.length + PER - 1) / PER; }
+    private void layoutPage() {
+        for (int i = 0; i < games.length; i++) {
+            boolean on = onPage(i); playBtn[i].visible = on; howBtn[i].visible = on;
+            if (on) { int cx = cardX0 + slot(i) * (CARD_W + GAP); playBtn[i].x = cx + 5; howBtn[i].x = cx + 56; }
+        }
+    }
+    private void setSelected(int i) { selected = i; pageIdx = i / PER; layoutPage(); }
 
     public ArcadePage(Canvas measure) {
         int n = games.length;
-        cardX0 = x + (w - (n * CARD_W + (n - 1) * GAP)) / 2;
+        int cols = Math.min(n, PER);
+        cardX0 = x + (w - (cols * CARD_W + (cols - 1) * GAP)) / 2;
         descLines = new String[n][];
         bestText = new String[n];
         timeText = new String[n];
@@ -51,13 +64,14 @@ public final class ArcadePage extends Page {
         howBtn = new Button[n];
         for (int i = 0; i < n; i++) {
             final int idx = i;
-            int cx = cardX0 + i * (CARD_W + GAP);
+            int cx = cardX0 + slot(i) * (CARD_W + GAP);
             descLines[i] = measure.wrap(games[i].description, CARD_W - 16, 5);
             playBtn[i] = new Button(cx + 5, y + 16 + CARD_H - 24, 47, 16, "PLAY", () -> startGame(idx)).icon(Icon.PLAY);
             howBtn[i] = new Button(cx + 56, y + 16 + CARD_H - 24, 47, 16, "HOW", () -> showInstructions(idx));
             menuWidgets.add(playBtn[i]);
             menuWidgets.add(howBtn[i]);
         }
+        layoutPage();
         int rx = x + 10 + ArcadeGame.W + 12;
         pauseBtn = new Button(rx, y + 190, 140, 16, "PAUSE", () -> paused = !paused).keycap("P");
         quitBtn = new Button(rx, y + 210, 140, 16, "QUIT TO MENU", this::quitToMenu).keycap("Esc");
@@ -83,7 +97,7 @@ public final class ArcadePage extends Page {
     @Override public void onShow() { if (state == State.PLAYING) paused = true; refreshStats(); }
 
     /** Jump straight to a game (used by global search). */
-    public void select(int index) { if (index >= 0 && index < games.length) selected = index; }
+    public void select(int index) { if (index >= 0 && index < games.length) setSelected(index); }
     public int gameCount() { return games.length; }
     public String gameName(int i) { return games[i].name; }
 
@@ -124,11 +138,12 @@ public final class ArcadePage extends Page {
     }
 
     private void renderMenu(Canvas c, int mx, int my) {
-        c.text("[ ARCADE ]  " + games.length + " GAMES INSTALLED", x + 4, y + 2, Theme.C3);
+        c.text("[ ARCADE ]  " + games.length + " GAMES  PAGE " + (pageIdx + 1) + "/" + pages(), x + 4, y + 2, Theme.C3);
         long ms = System.currentTimeMillis();
         for (int i = 0; i < games.length; i++) {
+            if (!onPage(i)) continue;
             ArcadeGame g = games[i];
-            int cx = cardX0 + i * (CARD_W + GAP), cy = y + 16;
+            int cx = cardX0 + slot(i) * (CARD_W + GAP), cy = y + 16;
             boolean sel = i == selected;
             PixelFrame.panel(c, cx, cy, CARD_W, CARD_H, sel);
             if (sel) PixelFrame.selectionBrackets(c, cx + 2, cy + 2, CARD_W - 4, CARD_H - 4, Theme.HI);
@@ -186,7 +201,7 @@ public final class ArcadePage extends Page {
         c.text("BEST  " + (best == null ? "---" : best.toString()), rx + 8, fy + 48, Theme.C3);
         long s = Math.round(sessionSeconds);
         c.text(String.format("TIME  %02d:%02d", s / 60, s % 60), rx + 8, fy + 62, Theme.C3);
-        if (g.lives() > 1 || g.id.equals("block_breakers")) {
+        if (g.lives() > 1) {
             c.text("LIVES", rx + 8, fy + 78, Theme.C2);
             for (int i = 0; i < g.lives(); i++) c.icon(Icon.HEART, rx + 8 + i * 10, fy + 90, Theme.WARN);
         }
@@ -219,8 +234,9 @@ public final class ArcadePage extends Page {
     @Override public boolean mouseClicked(int mx, int my, int b) {
         if (state == State.MENU && b == 0) {
             for (int i = 0; i < games.length; i++) {
-                int cx = cardX0 + i * (CARD_W + GAP);
-                if (mx >= cx && mx < cx + CARD_W && my >= y + 16 && my < y + 16 + CARD_H) { selected = i; break; }
+                if (!onPage(i)) continue;
+                int cx = cardX0 + slot(i) * (CARD_W + GAP);
+                if (mx >= cx && mx < cx + CARD_W && my >= y + 16 && my < y + 16 + CARD_H) { setSelected(i); break; }
             }
         }
         java.util.List<Widget> ws = activeWidgets();
@@ -238,8 +254,8 @@ public final class ArcadePage extends Page {
     @Override public boolean keyPressed(int key) {
         switch (state) {
             case MENU -> {
-                if (key == InputConstants.KEY_LEFT) { selected = (selected + games.length - 1) % games.length; UiSounds.click(); return true; }
-                if (key == InputConstants.KEY_RIGHT) { selected = (selected + 1) % games.length; UiSounds.click(); return true; }
+                if (key == InputConstants.KEY_LEFT) { setSelected((selected + games.length - 1) % games.length); UiSounds.click(); return true; }
+                if (key == InputConstants.KEY_RIGHT) { setSelected((selected + 1) % games.length); UiSounds.click(); return true; }
                 if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) { startGame(selected); return true; }
                 if (key == InputConstants.KEY_I) { showInstructions(selected); return true; }
             }

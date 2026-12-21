@@ -22,6 +22,7 @@ public final class TextField extends Widget {
     public TextField(int x, int y, int w, String placeholder) { super(x, y, w, 14); this.placeholder = placeholder; }
 
     public void clear() { text.setLength(0); touch(); }
+    public void setText(String s) { text.setLength(0); text.append(s); touch(); }
 
     private void touch() { lastEditMs = System.currentTimeMillis(); }
 
@@ -67,6 +68,6 @@ public final class TextField extends Widget {
 
     @Override public boolean charTyped(int cp) {
         if (!focused || cp < 32 || cp == 127 || text.length() >= maxLen) return false;
-        text.appendCodePoint(cp); touch(); return true;
+        text.appendCodePoint(cp); touch(); dev.pipboy.pixelated.gfx.UiSounds.type(); return true;
     }
 }

@@ -1,0 +1,262 @@
+{
+ "BOUNCE": [
+  {
+   "ms": 240,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 18
+  },
+  {
+   "ms": 240,
+   "lift": 1,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 18
+  },
+  {
+   "ms": 240,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 18
+  },
+  {
+   "ms": 240,
+   "lift": 1,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 18
+  },
+  {
+   "ms": 240,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 18
+  },
+  {
+   "ms": 240,
+   "lift": 1,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 18
+  },
+  {
+   "ms": 240,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 18
+  },
+  {
+   "ms": 240,
+   "lift": 1,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 18
+  }
+ ],
+ "HAND_FLAP": [
+  {
+   "ms": 240,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 36,
+   "shadowW": 18
+  },
+  {
+   "ms": 240,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 72,
+   "shadowW": 18
+  },
+  {
+   "ms": 240,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 36,
+   "shadowW": 18
+  },
+  {
+   "ms": 240,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 72,
+   "shadowW": 18
+  },
+  {
+   "ms": 240,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 36,
+   "shadowW": 18
+  },
+  {
+   "ms": 240,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 72,
+   "shadowW": 18
+  },
+  {
+   "ms": 240,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 36,
+   "shadowW": 18
+  },
+  {
+   "ms": 240,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 72,
+   "shadowW": 18
+  }
+ ],
+ "HOP": [
+  {
+   "ms": 160,
+   "lift": 0,
+   "stretch": -1,
+   "hand": 0,
+   "shadowW": 18
+  },
+  {
+   "ms": 80,
+   "lift": 2,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 16
+  },
+  {
+   "ms": 80,
+   "lift": 3,
+   "stretch": 1,
+   "hand": 0,
+   "shadowW": 14
+  },
+  {
+   "ms": 160,
+   "lift": 4,
+   "stretch": 1,
+   "hand": 0,
+   "shadowW": 14
+  },
+  {
+   "ms": 80,
+   "lift": 3,
+   "stretch": 1,
+   "hand": 0,
+   "shadowW": 14
+  },
+  {
+   "ms": 80,
+   "lift": 2,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 16
+  },
+  {
+   "ms": 160,
+   "lift": 0,
+   "stretch": -1,
+   "hand": 0,
+   "shadowW": 18
+  },
+  {
+   "ms": 160,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 18
+  },
+  {
+   "ms": 160,
+   "lift": 0,
+   "stretch": -1,
+   "hand": 0,
+   "shadowW": 18
+  },
+  {
+   "ms": 80,
+   "lift": 2,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 16
+  },
+  {
+   "ms": 80,
+   "lift": 3,
+   "stretch": 1,
+   "hand": 0,
+   "shadowW": 14
+  },
+  {
+   "ms": 160,
+   "lift": 4,
+   "stretch": 1,
+   "hand": 0,
+   "shadowW": 14
+  },
+  {
+   "ms": 80,
+   "lift": 3,
+   "stretch": 1,
+   "hand": 0,
+   "shadowW": 14
+  },
+  {
+   "ms": 80,
+   "lift": 2,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 16
+  },
+  {
+   "ms": 160,
+   "lift": 0,
+   "stretch": -1,
+   "hand": 0,
+   "shadowW": 18
+  },
+  {
+   "ms": 160,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 18
+  }
+ ],
+ "BREATHE": [
+  {
+   "ms": 480,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 18
+  },
+  {
+   "ms": 480,
+   "lift": 0,
+   "stretch": -1,
+   "hand": 0,
+   "shadowW": 18
+  },
+  {
+   "ms": 480,
+   "lift": 0,
+   "stretch": 0,
+   "hand": 0,
+   "shadowW": 18
+  },
+  {
+   "ms": 480,
+   "lift": 0,
+   "stretch": -1,
+   "hand": 0,
+   "shadowW": 18
+  }
+ ]
+}

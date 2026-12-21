@@ -129,7 +129,7 @@ for r in range(rows):
                     px[c*CELL+x, r*CELL+y] = (255,255,255,255)
     chars_rows.append(line)
 # the space cell must not be fully transparent-trimmed to 0 -> handled by 'space' provider
-img.save(os.path.join(RES, 'font', 'terminal.png'))
+img.save(os.path.join(RES, "textures", "font", "terminal.png"))
 chars_json = []
 for line in chars_rows:
     s = ''.join(ch for ch in line)

@@ -1,0 +1,810 @@
+{
+ "version": 1,
+ "lang": "en_us",
+ "chapters": [
+  {
+   "id": "getting_started",
+   "title": "GETTING STARTED",
+   "pages": [
+    {
+     "h": "YOUR FIRST MINUTES",
+     "p": [
+      "Collect wood by hand, turn it into planks, and make a crafting table. Everything else grows from that one block."
+     ],
+     "b": [
+      "Punch a tree to get logs",
+      "Planks and sticks make your first tools",
+      "Wooden tools are only a stepping stone to stone"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:crafting_table",
+       "label": "CRAFTING TABLE"
+      }
+     ],
+     "art": "log"
+    },
+    {
+     "h": "FIND YOUR FEET",
+     "p": [
+      "Before you wander, note where your base is. Coordinates help, and you can save a waypoint in this device."
+     ],
+     "b": [
+      "Turn on coordinates and write down your spawn",
+      "Stay near water, trees and hills for a while",
+      "Eat when you can; a full bar heals you slowly"
+     ],
+     "links": [],
+     "live": "coords"
+    }
+   ]
+  },
+  {
+   "id": "first_night",
+   "title": "FIRST NIGHT",
+   "pages": [
+    {
+     "h": "SURVIVING DARKNESS",
+     "p": [
+      "Hostile mobs appear in darkness. A small lit room or a hole in a hillside with a sealed door is enough for night one."
+     ],
+     "b": [
+      "Light the inside with torches",
+      "Close every gap, including above you",
+      "A bed lets you skip the night and sets your respawn"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:torch",
+       "label": "TORCH"
+      },
+      {
+       "tab": "items",
+       "id": "minecraft:bed",
+       "label": "BED"
+      }
+     ],
+     "art": "house"
+    },
+    {
+     "h": "MAKE USE OF THE NIGHT",
+     "p": [
+      "If you can't sleep, work indoors: dig down safely, smelt ore and sort supplies."
+     ],
+     "b": [
+      "Dig stairs, not straight down",
+      "Keep a few blocks to seal a tunnel behind you",
+      "Daylight is when you explore"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:furnace",
+       "label": "FURNACE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "title": "TOOLS AND CRAFTING",
+   "pages": [
+    {
+     "h": "TOOL TIERS",
+     "p": [
+      "Tools come in tiers: wood, stone, iron, diamond and netherite. Better tiers mine faster, last longer and unlock more blocks."
+     ],
+     "b": [
+      "Use a pickaxe for stone and ores",
+      "An axe for wood, a shovel for dirt and sand",
+      "A hoe tills farmland"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:diamond_pickaxe",
+       "label": "DIAMOND PICKAXE"
+      }
+     ],
+     "art": "pick"
+    },
+    {
+     "h": "CRAFTING HABITS",
+     "p": [
+      "Check the recipe book or the ITEMS tab when you're unsure. Smelt ore in a furnace before using it."
+     ],
+     "b": [
+      "Open ITEMS and search for any item's recipe",
+      "Keep spare sticks and planks",
+      "A stonecutter is cheaper than crafting stairs and slabs by hand"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "",
+       "label": "USE THE ITEMS TAB"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "title": "FOOD AND FARMING",
+   "pages": [
+    {
+     "h": "KEEPING FED",
+     "p": [
+      "Hunger drains as you work and fight. A low bar stops sprinting, and an empty one starts to hurt."
+     ],
+     "b": [
+      "Cooked meat restores more than raw",
+      "Bread and baked potatoes are easy early food",
+      "Keep food in your hotbar"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:golden_apple",
+       "label": "GOLDEN APPLE"
+      }
+     ],
+     "art": "apple"
+    },
+    {
+     "h": "GROWING YOUR OWN",
+     "p": [
+      "Crops grow on watered farmland with light. Animals breed when fed their favorite food."
+     ],
+     "b": [
+      "Plant wheat, carrots or potatoes near water",
+      "Fence animals in with a gate",
+      "Fishing is slow but very safe"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:fishing_rod",
+       "label": "FISHING ROD"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shelter",
+   "title": "SHELTER AND DEFENSE",
+   "pages": [
+    {
+     "h": "A BASE WORTH DEFENDING",
+     "p": [
+      "Good bases have light on every surface, walls without holes, and a bed. Doors and fence gates keep you in control of the entrance."
+     ],
+     "b": [
+      "Light the roof as well as the floor",
+      "Keep valuables in chests inside",
+      "Build a second exit"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:shield",
+       "label": "SHIELD"
+      }
+     ],
+     "art": "house"
+    },
+    {
+     "h": "STAYING SAFE",
+     "p": [
+      "Use a shield and armor and fight near a doorway so few enemies reach you at once."
+     ],
+     "b": [
+      "Raise a shield against arrows",
+      "Water under you cancels a long fall",
+      "Retreat and heal before another fight"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:water_bucket",
+       "label": "WATER BUCKET"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mining",
+   "title": "MINING AND ORES",
+   "pages": [
+    {
+     "h": "PLANNING A MINE",
+     "p": [
+      "Ores appear at different depths. Look up the current version's distribution before long trips and carry light, food, spare tools and blocks."
+     ],
+     "b": [
+      "Branch mine in a grid, leaving pillars",
+      "Listen for lava and flowing water",
+      "Never dig the block under your feet"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:torch",
+       "label": "TORCH"
+      }
+     ],
+     "art": "pick"
+    },
+    {
+     "h": "RIGHT TOOL, RIGHT BLOCK",
+     "p": [
+      "A tool that is too weak may destroy a block without dropping it. Iron is needed for diamonds; diamond is needed for obsidian."
+     ],
+     "b": [
+      "Silk Touch collects blocks intact",
+      "Fortune gives extra drops from some ores",
+      "Ancient debris is mined in the Nether"
+     ],
+     "links": [
+      {
+       "tab": "ench",
+       "id": "minecraft:silk_touch",
+       "label": "SILK TOUCH"
+      },
+      {
+       "tab": "ench",
+       "id": "minecraft:fortune",
+       "label": "FORTUNE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "combat",
+   "title": "COMBAT AND MOBS",
+   "pages": [
+    {
+     "h": "READING FIGHTS",
+     "p": [
+      "Most mobs have a pattern. Learn their range, back off when outnumbered and fight with an exit behind you."
+     ],
+     "b": [
+      "Hit when the sword is fully charged",
+      "Creepers hiss before exploding; back away",
+      "Skeletons: close in with cover or a shield"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:bow",
+       "label": "BOW"
+      },
+      {
+       "tab": "items",
+       "id": "minecraft:shield",
+       "label": "SHIELD"
+      }
+     ],
+     "art": "sword"
+    },
+    {
+     "h": "BETTER TOOLS FOR FIGHTING",
+     "p": [
+      "Armor, enchantments, potions and ranged weapons all change a fight."
+     ],
+     "b": [
+      "Wear a full set; armor wears out",
+      "Sharpness and Protection are good first picks",
+      "Keep healing food ready"
+     ],
+     "links": [
+      {
+       "tab": "ench",
+       "id": "minecraft:sharpness",
+       "label": "SHARPNESS"
+      },
+      {
+       "tab": "ench",
+       "id": "minecraft:protection",
+       "label": "PROTECTION"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enchant_brew",
+   "title": "ENCHANTING AND BREWING",
+   "pages": [
+    {
+     "h": "THE ENCHANTING TABLE",
+     "p": [
+      "Spend lapis lazuli and experience levels to get one of three random offers. Bookshelves around the table improve the offers."
+     ],
+     "b": [
+      "Leave a gap between table and shelves",
+      "More shelves, higher possible levels",
+      "Enchant before you wear the item"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:enchanting_table",
+       "label": "ENCHANTING TABLE"
+      },
+      {
+       "tab": "items",
+       "id": "minecraft:bookshelf",
+       "label": "BOOKSHELF"
+      }
+     ],
+     "art": "book",
+     "live": "xp"
+    },
+    {
+     "h": "ANVIL AND GRINDSTONE",
+     "p": [
+      "Anvils combine items and books but increase future cost. A grindstone strips enchantments and returns a little experience."
+     ],
+     "b": [
+      "Combine small books first",
+      "Open the ENCH tab's planner for an order",
+      "Curses stay on after grinding"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:anvil",
+       "label": "ANVIL"
+      },
+      {
+       "tab": "items",
+       "id": "minecraft:grindstone",
+       "label": "GRINDSTONE"
+      },
+      {
+       "tab": "ench",
+       "id": "",
+       "label": "OPEN ENCHANTS"
+      }
+     ]
+    },
+    {
+     "h": "BREWING",
+     "p": [
+      "A brewing stand turns water bottles into potions with the right ingredients. Blaze powder fuels it."
+     ],
+     "b": [
+      "Start with an awkward potion base",
+      "Redstone extends effects, glowstone strengthens them",
+      "Gunpowder makes them splash"
+     ],
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": "nether",
+   "title": "THE NETHER",
+   "pages": [
+    {
+     "h": "ENTERING",
+     "p": [
+      "A portal needs a frame of obsidian lit with fire. Carry food, spare blocks, a water bucket and good armor."
+     ],
+     "b": [
+      "Gold armor calms piglins",
+      "Build a safe path over lava",
+      "Don't sleep: beds explode here"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:lava_bucket",
+       "label": "LAVA BUCKET"
+      }
+     ],
+     "art": "portal"
+    },
+    {
+     "h": "TRAVEL AND DANGER",
+     "p": [
+      "Distances in the Nether are shorter. One block there is about eight blocks in the Overworld."
+     ],
+     "b": [
+      "Divide Overworld coordinates by 8",
+      "Ghasts shoot fireballs; hit them back",
+      "Fortresses have blazes and wither skeletons"
+     ],
+     "links": [],
+     "live": "coords"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "title": "THE END",
+   "pages": [
+    {
+     "h": "FINDING THE PORTAL",
+     "p": [
+      "Throw eyes of ender: they float toward the stronghold. Underground, find the portal room and fill every empty frame."
+     ],
+     "b": [
+      "Craft eyes from blaze powder and pearls",
+      "Bring 12 eyes if you can; some frames come filled",
+      "Dig down where the eyes sink"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:eye_of_ender",
+       "label": "EYE OF ENDER"
+      },
+      {
+       "tab": "items",
+       "id": "minecraft:ender_pearl",
+       "label": "ENDER PEARL"
+      }
+     ],
+     "art": "eye"
+    },
+    {
+     "h": "BEFORE YOU JUMP",
+     "p": [
+      "The End has no day, no bed and a long fall into the void. Prepare accordingly."
+     ],
+     "b": [
+      "Bring blocks, food and a bow",
+      "A pumpkin on your head calms endermen",
+      "Know the way back before leaving"
+     ],
+     "links": [
+      {
+       "tab": "guide",
+       "id": "dragon",
+       "label": "HOW TO BEAT THE DRAGON"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "redstone",
+   "title": "REDSTONE BASICS",
+   "pages": [
+    {
+     "h": "SIGNALS",
+     "p": [
+      "Redstone dust carries a signal that weakens over distance. Repeaters refresh it. Levers, buttons and pressure plates start it."
+     ],
+     "b": [
+      "Dust runs on top of solid blocks",
+      "Torches invert signals",
+      "Test small parts before building big"
+     ],
+     "links": [],
+     "art": "redstone"
+    },
+    {
+     "h": "MOVING THINGS",
+     "p": [
+      "Pistons push blocks, hoppers move items, observers detect changes and comparators read containers."
+     ],
+     "b": [
+      "Hoppers feed furnaces and chests",
+      "Observers make compact farms",
+      "Rails carry minecarts"
+     ],
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": "tips",
+   "title": "TIPS AND SHORTCUTS",
+   "pages": [
+    {
+     "h": "SMALL HABITS, BIG SAVINGS",
+     "p": [
+      "Label chests, keep tools in the hotbar and leave a trail of torches in caves."
+     ],
+     "b": [
+      "Save waypoints for portals and farms",
+      "Sort storage by type",
+      "Keep a spare pickaxe"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "",
+       "label": "ABOUT THE ITEMS TAB"
+      }
+     ],
+     "art": "star"
+    },
+    {
+     "h": "SERVERS AND MODS",
+     "p": [
+      "Server rules, mods and datapacks may change ordinary mechanics. Check the server's own instructions first."
+     ],
+     "b": [
+      "Ask before building near others",
+      "Back up worlds you care about",
+      "Update mods one at a time"
+     ],
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": "fun_alone",
+   "title": "FUN ON YOUR OWN",
+   "pages": [
+    {
+     "h": "PLAY AT YOUR OWN PACE",
+     "p": [
+      "Survival is not a race. Some of the best sessions have no goal except a hobby, a view and a good song on the radio."
+     ],
+     "b": [
+      "Pick a build you'd enjoy living in, then decorate it",
+      "Fish by a quiet lake with the RADIO tab playing",
+      "Take screenshots of places that make you smile"
+     ],
+     "links": [],
+     "art": "star"
+    },
+    {
+     "h": "PERSONAL CHALLENGES",
+     "p": [
+      "Set a gentle rule and see how it feels. You can always stop, and no rule is wrong."
+     ],
+     "b": [
+      "A day with no armor, or only wooden tools",
+      "Start on a tiny island and grow from there",
+      "Collect one of every flower, dye or block color",
+      "Take a break with a game from the GAMES tab"
+     ],
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": "fun_together",
+   "title": "FUN WITH FRIENDS",
+   "pages": [
+    {
+     "h": "BUILD SOMETHING TOGETHER",
+     "p": [
+      "A shared project feels bigger than a solo one. Split the work by what each person enjoys."
+     ],
+     "b": [
+      "One person farms, one mines, one builds",
+      "Make a town with a main street everyone adds to",
+      "Share waypoints so nobody gets lost"
+     ],
+     "links": [],
+     "art": "house"
+    },
+    {
+     "h": "GAMES AND ADVENTURES",
+     "p": [
+      "Friendly contests and quests keep sessions lively. Keep it kind and let everyone join in."
+     ],
+     "b": [
+      "Treasure hunts: hide a chest, give clues",
+      "Build battles with a theme and a time limit",
+      "Boat races, parkour courses, or a tour of your world",
+      "Give newcomers spare tools and a warm welcome"
+     ],
+     "links": []
+    },
+    {
+     "h": "BEING A GOOD NEIGHBOR",
+     "p": [
+      "Everyone enjoys a world more when they feel safe in it."
+     ],
+     "b": [
+      "Ask before changing someone else's build",
+      "Share loot and lend a hand after a rough fight",
+      "Agree on rules, then enjoy the freedom within them"
+     ],
+     "links": [],
+     "art": "star"
+    }
+   ]
+  },
+  {
+   "id": "roadmap",
+   "title": "BEGINNER ROADMAP",
+   "pages": [
+    {
+     "h": "STEPS 1 TO 4",
+     "p": [
+      "Work through these in order. Each unlocks the next."
+     ],
+     "b": [
+      "1. Wood, crafting table, wooden tools",
+      "2. Stone tools, a furnace, a shelter",
+      "3. Iron: tools, armor and a bucket",
+      "4. A farm and a safe food supply"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:crafting_table",
+       "label": "CRAFTING TABLE"
+      }
+     ],
+     "art": "log"
+    },
+    {
+     "h": "STEPS 5 TO 8",
+     "p": [
+      "The middle game: diamonds, the Nether and enchanting."
+     ],
+     "b": [
+      "5. Diamonds and a Nether portal",
+      "6. Blaze rods and ender pearls",
+      "7. Enchant gear with the table and anvil",
+      "8. Craft eyes and find the stronghold"
+     ],
+     "links": [
+      {
+       "tab": "guide",
+       "id": "nether",
+       "label": "THE NETHER"
+      }
+     ]
+    },
+    {
+     "h": "STEPS 9 TO 10",
+     "p": [
+      "Face the dragon, then try the Wither for a beacon."
+     ],
+     "b": [
+      "9. Prepare and defeat the Ender Dragon",
+      "10. Gather skulls, build the Wither, make a beacon"
+     ],
+     "links": [
+      {
+       "tab": "guide",
+       "id": "dragon",
+       "label": "BEAT THE DRAGON"
+      },
+      {
+       "tab": "guide",
+       "id": "wither",
+       "label": "BEAT THE WITHER"
+      }
+     ],
+     "art": "star"
+    }
+   ]
+  },
+  {
+   "id": "dragon",
+   "title": "HOW TO BEAT THE ENDER DRAGON",
+   "pages": [
+    {
+     "h": "PREPARE",
+     "p": [
+      "Bring a good sword, a bow with plenty of arrows, full armor, food, a water bucket, blocks and a pumpkin to wear."
+     ],
+     "b": [
+      "Potions of slow falling help near the void",
+      "Enchanted bow and sword make it easier",
+      "Tell a friend where you are going"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:bow",
+       "label": "BOW"
+      },
+      {
+       "tab": "items",
+       "id": "minecraft:water_bucket",
+       "label": "WATER BUCKET"
+      }
+     ],
+     "art": "sword"
+    },
+    {
+     "h": "THE CRYSTALS",
+     "p": [
+      "The towers on the island hold end crystals that heal the dragon. Destroy them first, starting with the caged ones using arrows."
+     ],
+     "b": [
+      "Crystals explode when hit; stand back",
+      "Caged crystals need ranged damage",
+      "Place blocks to climb if you must"
+     ],
+     "links": []
+    },
+    {
+     "h": "THE FIGHT",
+     "p": [
+      "With crystals gone, the dragon swoops and perches. Hit it when it comes low."
+     ],
+     "b": [
+      "Don't stand where it charges",
+      "Water is safer than lava, but there is none",
+      "Keep hitting while it perches"
+     ],
+     "links": [
+      {
+       "tab": "guide",
+       "id": "end",
+       "label": "THE END"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wither",
+   "title": "HOW TO BEAT THE WITHER",
+   "pages": [
+    {
+     "h": "PREPARE",
+     "p": [
+      "Get three wither skeleton skulls from fortresses and four soul sand or soul soil blocks. Build in an open area with escape routes."
+     ],
+     "b": [
+      "A T-shape: four blocks, three skulls",
+      "It explodes when it spawns; stand back",
+      "Bring a shield, potions and a strong sword"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:shield",
+       "label": "SHIELD"
+      }
+     ]
+    },
+    {
+     "h": "THE FIGHT",
+     "p": [
+      "The Wither flies and shoots skulls. At half health it gains armor and can't be hurt by arrows."
+     ],
+     "b": [
+      "Fight in a low-ceiling area so it can't fly away",
+      "Keep healing between hits",
+      "Its reward is a nether star"
+     ],
+     "links": [
+      {
+       "tab": "items",
+       "id": "minecraft:beacon",
+       "label": "BEACON"
+      }
+     ],
+     "art": "star"
+    }
+   ]
+  },
+  {
+   "id": "advancements",
+   "title": "ADVANCEMENT GUIDE",
+   "pages": [
+    {
+     "h": "YOUR PROGRESS",
+     "p": [
+      "This page reads the game's own advancement data: a check mark means done. If your version hides it, it says UNKNOWN."
+     ],
+     "b": [],
+     "links": [],
+     "live": "advancements"
+    }
+   ]
+  }
+ ]
+}
